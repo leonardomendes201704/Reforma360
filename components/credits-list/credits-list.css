@@ -1,0 +1,4 @@
+/* Credits List — overrides mínimos sobre operations-list */
+.credits-list-table {
+  min-width: 58rem;
+}

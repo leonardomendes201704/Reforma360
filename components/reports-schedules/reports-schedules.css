@@ -1,0 +1,91 @@
+/* Reports Schedules Component */
+.reports-schedules-card {
+  --rs-color-title: #1e293b;
+  --rs-color-label: #475569;
+  --rs-color-frequency: #475569;
+  --rs-color-icon: #2563eb;
+  --rs-color-check: #16a34a;
+  --rs-color-card-bg: #ffffff;
+  --rs-color-card-border: #e2e8f0;
+
+  width: 100%;
+  padding: 1rem 0.875rem;
+  border: 1px solid var(--rs-color-card-border);
+  border-radius: 12px;
+  background: var(--rs-color-card-bg);
+  box-sizing: border-box;
+}
+
+.reports-schedules-card__header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.875rem;
+}
+
+.reports-schedules-card__header-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--rs-color-icon);
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.reports-schedules-card__title {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--rs-color-title);
+  line-height: 1.3;
+}
+
+.reports-schedules-card__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reports-schedules-card__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.reports-schedules-card__check {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.0625rem;
+  border: 1.5px solid var(--rs-color-check);
+  border-radius: 999px;
+  color: var(--rs-color-check);
+  font-size: 0.5rem;
+}
+
+.reports-schedules-card__label {
+  margin: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 0.6875rem;
+  font-weight: 400;
+  color: var(--rs-color-label);
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.reports-schedules-card__frequency {
+  margin: 0;
+  flex-shrink: 0;
+  font-size: 0.6875rem;
+  font-weight: 400;
+  color: var(--rs-color-frequency);
+  line-height: 1.35;
+  text-align: right;
+}

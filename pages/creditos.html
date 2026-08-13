@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Créditos - Reforma360</title>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../styles/page-layout.css">
+  <link rel="stylesheet" href="../components/app-sidebar/app-sidebar.css">
+  <link rel="stylesheet" href="../components/app-topbar/app-topbar.css">
+  <link rel="stylesheet" href="../components/operations-toolbar/operations-toolbar.css">
+  <link rel="stylesheet" href="../components/operations-kpi-cards/operations-kpi-cards.css">
+  <link rel="stylesheet" href="../components/operations-distribution/operations-distribution.css">
+  <link rel="stylesheet" href="../components/operations-list/operations-list.css">
+  <link rel="stylesheet" href="../components/credits-list/credits-list.css">
+  <link rel="stylesheet" href="../components/operations-insight-banners/operations-insight-banners.css">
+  <link rel="stylesheet" href="../components/operations-base-summary/operations-base-summary.css">
+  <link rel="stylesheet" href="../components/operations-classification-pending/operations-classification-pending.css">
+  <link rel="stylesheet" href="../components/operations-next-actions/operations-next-actions.css">
+</head>
+<body>
+  <main class="page-layout page-layout--content-stack">
+    <div id="app-sidebar-root" class="page-layout__nav"></div>
+
+    <div class="page-layout__body">
+      <div id="app-topbar-root" class="page-section"></div>
+
+      <div class="page-content">
+      <div class="page-content__full">
+        <header class="page-view-header page-section">
+          <h1 class="page-view-header__title">Créditos</h1>
+          <p class="page-view-header__subtitle">
+            Analise créditos tributários identificados, valide elegibilidade e acompanhe o potencial de aproveitamento na simulação.
+          </p>
+        </header>
+
+        <div id="credits-toolbar-root" class="page-section"></div>
+      </div>
+
+      <div class="page-content__columns">
+        <div class="page-main">
+          <div id="credits-kpi-root" class="page-section"></div>
+          <div id="credits-distribution-root" class="page-section"></div>
+          <div id="credits-list-root" class="page-section"></div>
+          <div id="credits-insight-banners-root" class="page-section"></div>
+        </div>
+        <aside class="page-sidebar" aria-label="Painel lateral de créditos">
+          <div id="credits-summary-root"></div>
+          <div id="credits-pending-root"></div>
+          <div id="credits-next-actions-root"></div>
+        </aside>
+      </div>
+    </div>
+    </div>
+  </main>
+
+  <script src="../components/app-sidebar/app-sidebar.js"></script>
+  <script src="../components/app-topbar/app-topbar.js"></script>
+  <script src="../components/operations-toolbar/operations-toolbar.js"></script>
+  <script src="../components/operations-kpi-cards/operations-kpi-cards.js"></script>
+  <script src="../components/operations-distribution/operations-distribution.js"></script>
+  <script src="../components/credits-list/credits-list.js"></script>
+  <script src="../components/operations-insight-banners/operations-insight-banners.js"></script>
+  <script src="../components/operations-base-summary/operations-base-summary.js"></script>
+  <script src="../components/operations-classification-pending/operations-classification-pending.js"></script>
+  <script src="../components/operations-next-actions/operations-next-actions.js"></script>
+  <script src="../scripts/app-shell.js"></script>
+  <script>
+    createAppSidebar('creditos');
+    createAppTopbar();
+
+    const creditsToolbar = new OperationsToolbar({
+      container: document.getElementById('credits-toolbar-root'),
+      searchPlaceholder: 'Buscar por documento, fornecedor, item ou tipo de crédito',
+      filters: [
+        {
+          id: 'tipo',
+          label: 'Tipo',
+          value: 'todos',
+          options: [
+            { value: 'todos', label: 'Todos' },
+            { value: 'pis-cofins', label: 'PIS/COFINS' },
+            { value: 'icms', label: 'ICMS' },
+            { value: 'ibs-cbs', label: 'IBS/CBS' },
+          ],
+        },
+        {
+          id: 'origem',
+          label: 'Origem',
+          value: 'todas',
+          options: [
+            { value: 'todas', label: 'Todas' },
+            { value: 'nfe-entrada', label: 'NF-e entrada' },
+            { value: 'nfse', label: 'NFS-e' },
+            { value: 'manual', label: 'Lançamento manual' },
+          ],
+        },
+        {
+          id: 'periodo',
+          label: 'Período',
+          value: '12m',
+          options: [
+            { value: '12m', label: 'Últimos 12 meses' },
+            { value: '6m', label: 'Últimos 6 meses' },
+            { value: '3m', label: 'Últimos 3 meses' },
+          ],
+        },
+        {
+          id: 'status',
+          label: 'Status',
+          value: 'todos',
+          options: [
+            { value: 'todos', label: 'Todos' },
+            { value: 'elegivel', label: 'Elegível' },
+            { value: 'pendente', label: 'Pendente' },
+            { value: 'indeferido', label: 'Indeferido' },
+          ],
+        },
+      ],
+      actions: [
+        {
+          id: 'import-documents',
+          label: 'Importar documentos',
+          variant: 'outline',
+          icon: 'fa-solid fa-file-arrow-up',
+        },
+        {
+          id: 'validate-credits',
+          label: 'Validar créditos',
+          variant: 'primary',
+        },
+      ],
+      onSearchChange: (value) => {
+        console.log('Busca:', value);
+      },
+      onFilterChange: (filterId, value) => {
+        console.log('Filtro alterado:', filterId, value);
+      },
+      onAction: (actionId) => {
+        console.log('Ação:', actionId);
+      },
+    });
+
+    const creditsKpiCards = new OperationsKpiCards({
+      container: document.getElementById('credits-kpi-root'),
+      ariaLabel: 'Indicadores de créditos',
+      items: [
+        {
+          id: 'identificados',
+          label: 'Créditos identificados',
+          value: '3.842',
+          subtitle: 'itens com potencial',
+          icon: 'fa-regular fa-file-lines',
+          iconBg: '#eff6ff',
+          valueColor: '#2563eb',
+        },
+        {
+          id: 'elegiveis',
+          label: 'Créditos elegíveis',
+          value: '2.967',
+          subtitle: '77,2% validados',
+          icon: 'fa-solid fa-shield-check',
+          iconBg: '#ecfdf5',
+          valueColor: '#16a34a',
+        },
+        {
+          id: 'valor-potencial',
+          label: 'Valor potencial de crédito',
+          value: 'R$ 512 mil',
+          subtitle: 'cenário 2033',
+          icon: 'fa-solid fa-clipboard-dollar',
+          iconBg: '#ecfdf5',
+          valueColor: '#16a34a',
+        },
+        {
+          id: 'em-revisao',
+          label: 'Créditos em revisão',
+          value: '184',
+          subtitle: 'pendentes de validação',
+          icon: 'fa-solid fa-triangle-exclamation',
+          iconBg: '#fff7ed',
+          valueColor: '#ea580c',
+        },
+      ],
+    });
+
+    const creditsDistribution = new OperationsDistribution({
+      container: document.getElementById('credits-distribution-root'),
+      title: 'Distribuição dos créditos',
+      items: [
+        { id: 'insumos', label: 'Insumos', value: 'R$ 214 mil', valueColor: '#0891b2' },
+        { id: 'servicos', label: 'Serviços', value: 'R$ 128 mil', valueColor: '#2563eb' },
+        { id: 'ativo-imobilizado', label: 'Ativo imobilizado', value: 'R$ 96 mil', valueColor: '#16a34a' },
+        { id: 'outros', label: 'Outros', value: 'R$ 74 mil', valueColor: '#2563eb' },
+      ],
+    });
+
+    const creditsList = new CreditsList({
+      container: document.getElementById('credits-list-root'),
+      onViewModeChange: (mode) => {
+        console.log('Modo de visualização:', mode);
+      },
+      onPageChange: (page) => {
+        console.log('Página:', page);
+      },
+      onRowAction: (rowId) => {
+        console.log('Ver detalhes:', rowId);
+      },
+      onSelectionChange: (selectedIds) => {
+        console.log('Selecionados:', selectedIds);
+      },
+    });
+
+    const creditsInsightBanners = new OperationsInsightBanners({
+      container: document.getElementById('credits-insight-banners-root'),
+      ariaLabel: 'Informações de créditos',
+      items: [
+        {
+          id: 'potencial-credito',
+          variant: 'success',
+          title: 'Potencial de crédito aproveitável',
+          text: 'R$ 512 mil estimados para aproveitamento no cenário 2033.',
+          icon: 'fa-solid fa-check',
+          iconStyle: 'circle',
+        },
+        {
+          id: 'memoria-justificativa',
+          variant: 'info',
+          title: 'Memória e justificativa',
+          text: 'Cada crédito possui origem, regra aplicada e justificativa consultável.',
+          icon: 'fa-regular fa-file-lines',
+          iconStyle: 'square',
+          action: {
+            id: 'ver-historico',
+            label: 'Ver histórico',
+          },
+        },
+      ],
+      onAction: (actionId) => {
+        console.log('Ação do banner:', actionId);
+      },
+    });
+
+    const creditsSummary = new OperationsBaseSummary({
+      container: document.getElementById('credits-summary-root'),
+      title: 'Resumo dos créditos',
+      headerIcon: 'fa-regular fa-file-lines',
+      items: [
+        {
+          id: 'empresa',
+          label: 'Empresa:',
+          value: 'Empresa Exemplo Ltda',
+          icon: 'fa-regular fa-building',
+        },
+        {
+          id: 'periodo',
+          label: 'Período:',
+          value: 'Últimos 12 meses',
+          icon: 'fa-regular fa-clock',
+        },
+        {
+          id: 'cobertura',
+          label: 'Cobertura:',
+          value: '96,8% do faturamento',
+          icon: 'fa-solid fa-shield-check',
+        },
+        {
+          id: 'creditos-elegiveis',
+          label: 'Créditos elegíveis:',
+          value: '2.967',
+          icon: 'fa-solid fa-file-invoice-dollar',
+        },
+        {
+          id: 'potencial-estimado',
+          label: 'Potencial estimado:',
+          value: 'R$ 512 mil',
+          icon: 'fa-solid fa-stopwatch',
+        },
+      ],
+    });
+
+    const creditsPending = new OperationsClassificationPending({
+      container: document.getElementById('credits-pending-root'),
+      title: 'Pendências de elegibilidade',
+      items: [
+        { id: 'vinculo-fiscal', label: 'Documentos sem vínculo fiscal', value: '48' },
+        { id: 'classificacao', label: 'Itens com classificação pendente', value: '36' },
+        { id: 'servicos', label: 'Serviços com premissa manual', value: '19' },
+        { id: 'ativos', label: 'Ativos sem regra definida', value: '11' },
+      ],
+      action: {
+        id: 'revisar-pendencias',
+        label: 'Revisar pendências',
+      },
+      onAction: (actionId) => {
+        console.log('Ação pendências:', actionId);
+      },
+    });
+
+    const creditsNextActions = new OperationsNextActions({
+      container: document.getElementById('credits-next-actions-root'),
+      headerIcon: 'fa-regular fa-clipboard',
+      items: [
+        { id: 'validar-impacto', text: 'Validar créditos com maior impacto' },
+        { id: 'revisar-risco', text: 'Revisar itens marcados como risco' },
+        { id: 'confirmar-servicos', text: 'Confirmar premissas para serviços' },
+        { id: 'reexecutar-simulacao', text: 'Reexecutar simulação após ajustes' },
+      ],
+    });
+  </script>
+</body>
+</html>

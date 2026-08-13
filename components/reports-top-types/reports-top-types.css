@@ -1,0 +1,120 @@
+/* Reports Top Types Component */
+.reports-top-types-card {
+  --rtt-color-title: #1e293b;
+  --rtt-color-label: #475569;
+  --rtt-color-value: #16a34a;
+  --rtt-color-rank: #16a34a;
+  --rtt-color-icon: #2563eb;
+  --rtt-color-accent: #2563eb;
+  --rtt-color-card-bg: #ffffff;
+  --rtt-color-card-border: #e2e8f0;
+
+  width: 100%;
+  padding: 1rem 0.875rem;
+  border: 1px solid var(--rtt-color-card-border);
+  border-radius: 12px;
+  background: var(--rtt-color-card-bg);
+  box-sizing: border-box;
+}
+
+.reports-top-types-card__header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.875rem;
+}
+
+.reports-top-types-card__header-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--rtt-color-icon);
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.reports-top-types-card__title {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--rtt-color-title);
+  line-height: 1.3;
+}
+
+.reports-top-types-card__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  margin: 0 0 0.875rem;
+  padding: 0;
+  list-style: none;
+}
+
+.reports-top-types-card__row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.reports-top-types-card__rank {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 1.5px solid var(--rtt-color-rank);
+  border-radius: 999px;
+  color: var(--rtt-color-rank);
+  font-size: 0.625rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.reports-top-types-card__label {
+  margin: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 0.6875rem;
+  font-weight: 400;
+  color: var(--rtt-color-label);
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.reports-top-types-card__value {
+  margin: 0;
+  flex-shrink: 0;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--rtt-color-value);
+  line-height: 1.35;
+}
+
+.reports-top-types-card__action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 2.25rem;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid var(--rtt-color-accent);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--rtt-color-accent);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.reports-top-types-card__action:hover {
+  background: #eff6ff;
+}
+
+.reports-top-types-card__action:focus-visible {
+  outline: 2px solid var(--rtt-color-accent);
+  outline-offset: 2px;
+}

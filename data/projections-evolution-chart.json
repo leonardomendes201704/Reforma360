@@ -1,0 +1,26 @@
+{
+  "title": "Evolução projetada",
+  "yAxisLabel": "R$ milhões",
+  "labels": ["2026", "2027", "2028", "2029", "2030", "2031", "2032", "2033"],
+  "yAxis": {
+    "min": 0,
+    "max": 35,
+    "ticks": [0, 15, 20, 25, 30, 35]
+  },
+  "datasets": [
+    {
+      "id": "cenario-atual",
+      "label": "Cenário atual",
+      "color": "#2563eb",
+      "dataLabelPosition": "top",
+      "values": [20.8, 22.3, 23.9, 25.5, 26.9, 28.3, 29.0, 29.6]
+    },
+    {
+      "id": "cenario-reforma",
+      "label": "Cenário reforma",
+      "color": "#0891b2",
+      "dataLabelPosition": "bottom",
+      "values": [20.3, 21.2, 22.4, 23.4, 24.3, 25.1, 25.8, 27.1]
+    }
+  ]
+}

@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nova Simulação - Reforma360</title>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stepper Component -->
+  <link rel="stylesheet" href="../components/simulation-stepper/simulation-stepper.css">
+  <link rel="stylesheet" href="../components/simulation-type-selector/simulation-type-selector.css">
+  <link rel="stylesheet" href="../components/company-data-form/company-data-form.css">
+  <link rel="stylesheet" href="../components/simulation-database/simulation-database.css">
+  <link rel="stylesheet" href="../components/scenario-parameters/scenario-parameters.css">
+  <link rel="stylesheet" href="../components/simulation-actions/simulation-actions.css">
+  <link rel="stylesheet" href="../components/simulation-summary/simulation-summary.css">
+  <link rel="stylesheet" href="../components/simulation-analysis/simulation-analysis.css">
+  <link rel="stylesheet" href="../components/simulation-preview/simulation-preview.css">
+  <link rel="stylesheet" href="../components/simulation-premises/simulation-premises.css">
+  <link rel="stylesheet" href="../components/app-sidebar/app-sidebar.css">
+  <link rel="stylesheet" href="../components/app-topbar/app-topbar.css">
+  <link rel="stylesheet" href="../styles/page-layout.css">
+  <link rel="stylesheet" href="../styles/nova-simulacao-sidebar.css">
+</head>
+<body>
+  <main class="page-layout page-layout--content-stack">
+    <div id="app-sidebar-root" class="page-layout__nav"></div>
+
+    <div class="page-layout__body">
+      <div id="app-topbar-root" class="page-section"></div>
+
+      <div class="page-content">
+      <div class="page-content__full">
+        <header class="page-view-header page-section">
+          <h1 class="page-view-header__title">Nova simulação</h1>
+          <p class="page-view-header__subtitle">
+            Configure um novo cenário para comparar a carga tributária atual com o modelo da Reforma Tributária.
+          </p>
+        </header>
+      </div>
+
+      <div class="page-content__columns">
+        <div class="page-main">
+          <div id="stepper-root" class="page-section"></div>
+
+          <!-- Tipo de simulação -->
+          <div id="simulation-type-root" class="page-section"></div>
+
+          <!-- Dados da empresa -->
+          <div id="company-data-root" class="page-section"></div>
+
+          <!-- Base de dados da simulação -->
+          <div id="simulation-database-root" class="page-section"></div>
+
+          <!-- Parâmetros do cenário -->
+          <div id="scenario-parameters-root" class="page-section"></div>
+
+          <!-- Ações da simulação -->
+          <div id="simulation-actions-root" class="page-section"></div>
+        </div>
+
+        <aside class="page-sidebar" aria-label="Painel lateral da simulação">
+          <div id="simulation-summary-root"></div>
+          <div id="simulation-analysis-root"></div>
+          <div id="simulation-preview-root"></div>
+          <div id="simulation-premises-root"></div>
+        </aside>
+      </div>
+    </div>
+    </div>
+  </main>
+
+  <script src="../components/simulation-stepper/simulation-stepper.js"></script>
+  <script src="../components/simulation-type-selector/simulation-type-selector.js"></script>
+  <script src="../components/company-data-form/company-data-form.js"></script>
+  <script src="../components/simulation-database/simulation-database.js"></script>
+  <script src="../components/scenario-parameters/scenario-parameters.js"></script>
+  <script src="../components/simulation-actions/simulation-actions.js"></script>
+  <script src="../components/simulation-summary/simulation-summary.js"></script>
+  <script src="../components/simulation-analysis/simulation-analysis.js"></script>
+  <script src="../components/simulation-preview/simulation-preview.js"></script>
+  <script src="../components/simulation-premises/simulation-premises.js"></script>
+  <script src="../components/app-sidebar/app-sidebar.js"></script>
+  <script src="../components/app-topbar/app-topbar.js"></script>
+  <script src="../scripts/app-shell.js"></script>
+  <script>
+    createAppSidebar('nova-simulacao');
+    createAppTopbar();
+
+    // ─── Configuração das etapas (dinâmico) ───────────────────────────────
+    const STEPS_DEFAULT = [
+      { id: 'empresa', label: 'Empresa' },
+      { id: 'operacoes', label: 'Operações' },
+      { id: 'parametros', label: 'Parâmetros' },
+      { id: 'revisao', label: 'Revisão' },
+    ];
+
+    // ─── Cores configuráveis ───────────────────────────────────────────────
+    const STEPPER_COLORS = {
+      completed: '#22c55e',
+      active: '#2563eb',
+      pending: '#d1d5db',
+      pendingText: '#9ca3af',
+      connectorPending: '#e5e7eb',
+      title: '#1e293b',
+      cardBg: '#ffffff',
+      cardBorder: '#e2e8f0',
+      nav: '#64748b',
+      navHover: '#2563eb',
+      navDisabled: '#cbd5e1',
+    };
+
+    const stepper = new SimulationStepper({
+      container: document.getElementById('stepper-root'),
+      steps: STEPS_DEFAULT,
+      currentStepId: 'parametros',
+      completedStepIds: ['empresa', 'operacoes'],
+      colors: STEPPER_COLORS,
+      visibleSteps: 4,
+    });
+
+    const SIMULATION_TYPE_OPTIONS = [
+      {
+        id: 'express',
+        label: 'Express',
+        description: 'Estimativa rápida com poucos dados',
+        icon: 'fa-regular fa-clock',
+        iconBg: '#ecfdf5',
+        iconColor: '#16a34a',
+        selectedColor: '#16a34a',
+      },
+      {
+        id: 'profissional',
+        label: 'Profissional',
+        description: 'Importação de XMLs e análise detalhada',
+        icon: 'fa-regular fa-file-lines',
+        iconBg: '#eff6ff',
+        iconColor: '#2563eb',
+        selectedColor: '#2563eb',
+      },
+      {
+        id: '360',
+        label: '360°',
+        description: 'Integração completa e inteligência tributária',
+        icon: 'fa-regular fa-compass',
+        iconBg: '#ecfeff',
+        iconColor: '#0891b2',
+        selectedColor: '#0891b2',
+      },
+    ];
+
+    const SIMULATION_ANALYSIS_BY_TYPE = {
+      express: [
+        {
+          id: 'carga-estimada',
+          label: 'Carga tributária estimada',
+          icon: 'fa-regular fa-chart-bar',
+          iconBg: '#ecfdf5',
+          iconColor: '#16a34a',
+          active: true,
+        },
+        {
+          id: 'comparativo-simplificado',
+          label: 'Comparativo atual x reforma',
+          icon: 'fa-solid fa-arrows-left-right',
+          iconBg: '#eff6ff',
+          iconColor: '#2563eb',
+          active: true,
+        },
+        {
+          id: 'aliquotas-cbs-ibs',
+          label: 'Alíquotas CBS e IBS',
+          icon: 'fa-regular fa-percent',
+          iconBg: '#f5f3ff',
+          iconColor: '#7c3aed',
+          active: true,
+        },
+        {
+          id: 'economia-preliminar',
+          label: 'Economia potencial preliminar',
+          icon: 'fa-regular fa-lightbulb',
+          iconBg: '#fff7ed',
+          iconColor: '#ea580c',
+          active: true,
+        },
+      ],
+      profissional: [
+        {
+          id: 'carga-atual',
+          label: 'Carga atual',
+          icon: 'fa-regular fa-chart-bar',
+          iconBg: '#eff6ff',
+          iconColor: '#2563eb',
+          active: true,
+        },
+        {
+          id: 'cbs-ibs',
+          label: 'CBS + IBS',
+          icon: 'fa-regular fa-object-group',
+          iconBg: '#f5f3ff',
+          iconColor: '#7c3aed',
+          active: true,
+        },
+        {
+          id: 'creditos',
+          label: 'Créditos',
+          icon: 'fa-regular fa-credit-card',
+          iconBg: '#ecfeff',
+          iconColor: '#0891b2',
+          active: true,
+        },
+        {
+          id: 'oportunidades',
+          label: 'Oportunidades',
+          icon: 'fa-regular fa-lightbulb',
+          iconBg: '#fff7ed',
+          iconColor: '#ea580c',
+          active: true,
+        },
+      ],
+      '360': [
+        {
+          id: 'carga-atual-projetada',
+          label: 'Carga atual e projetada',
+          icon: 'fa-regular fa-chart-bar',
+          iconBg: '#eff6ff',
+          iconColor: '#2563eb',
+          active: true,
+        },
+        {
+          id: 'cbs-ibs-is',
+          label: 'CBS, IBS e IS',
+          icon: 'fa-regular fa-object-group',
+          iconBg: '#f5f3ff',
+          iconColor: '#7c3aed',
+          active: true,
+        },
+        {
+          id: 'creditos-compensacoes',
+          label: 'Créditos e compensações',
+          icon: 'fa-regular fa-credit-card',
+          iconBg: '#ecfeff',
+          iconColor: '#0891b2',
+          active: true,
+        },
+        {
+          id: 'oportunidades-riscos',
+          label: 'Oportunidades e riscos',
+          icon: 'fa-solid fa-triangle-exclamation',
+          iconBg: '#fff7ed',
+          iconColor: '#ea580c',
+          active: true,
+        },
+        {
+          id: 'detalhamento-operacao',
+          label: 'Detalhamento por operação',
+          icon: 'fa-regular fa-table',
+          iconBg: '#f0fdf4',
+          iconColor: '#16a34a',
+          active: true,
+        },
+        {
+          id: 'projecoes-plurianuais',
+          label: 'Projeções plurianuais',
+          icon: 'fa-regular fa-calendar-days',
+          iconBg: '#ecfeff',
+          iconColor: '#0891b2',
+          active: true,
+        },
+      ],
+    };
+
+    const DEFAULT_SIMULATION_TYPE_ID = 'profissional';
+
+    function getSimulationAnalysisItems(typeId) {
+      return SIMULATION_ANALYSIS_BY_TYPE[typeId] ?? SIMULATION_ANALYSIS_BY_TYPE[DEFAULT_SIMULATION_TYPE_ID];
+    }
+
+    const simulationAnalysis = new SimulationAnalysis({
+      container: document.getElementById('simulation-analysis-root'),
+      title: 'O que será analisado?',
+      headerIcon: 'fa-solid fa-bullseye',
+      items: getSimulationAnalysisItems(DEFAULT_SIMULATION_TYPE_ID),
+    });
+
+    const simulationTypeSelector = new SimulationTypeSelector({
+      container: document.getElementById('simulation-type-root'),
+      title: 'Tipo de simulação',
+      options: SIMULATION_TYPE_OPTIONS,
+      selectedId: DEFAULT_SIMULATION_TYPE_ID,
+      onChange: (optionId) => {
+        simulationAnalysis.update({ items: getSimulationAnalysisItems(optionId) });
+      },
+    });
+
+    const COMPANY_DATA_ROWS = [
+      {
+        layout: '30-70',
+        fields: [
+          {
+            id: 'cnpj',
+            label: 'CNPJ',
+            type: 'text',
+            value: '12.345.678/0001-90',
+            icon: 'fa-regular fa-building',
+          },
+          {
+            id: 'razao-social',
+            label: 'Razão social',
+            type: 'text',
+            value: 'Empresa Exemplo Ltda',
+          },
+        ],
+      },
+      {
+        layout: '4-equal',
+        fields: [
+          {
+            id: 'regime-tributario',
+            label: 'Regime tributário',
+            type: 'select',
+            value: 'Lucro Presumido',
+            options: ['Lucro Presumido', 'Lucro Real', 'Simples Nacional'],
+          },
+          {
+            id: 'uf',
+            label: 'UF',
+            type: 'select',
+            value: 'SP',
+            options: ['SP', 'RJ', 'MG', 'RS'],
+          },
+          {
+            id: 'municipio',
+            label: 'Município',
+            type: 'select',
+            value: 'São Paulo',
+            options: ['São Paulo', 'Campinas', 'Santos', 'Ribeirão Preto'],
+          },
+          {
+            id: 'segmento',
+            label: 'Segmento',
+            type: 'select',
+            value: 'Comércio',
+            options: ['Comércio', 'Indústria', 'Serviços'],
+          },
+        ],
+      },
+      {
+        layout: 'full',
+        fields: [
+          {
+            id: 'faturamento-anual',
+            label: 'Faturamento anual estimado',
+            type: 'text',
+            value: 'R$ 50.000.000,00',
+            icon: 'fa-regular fa-chart-bar',
+          },
+        ],
+      },
+    ];
+
+    const companyDataForm = new CompanyDataForm({
+      container: document.getElementById('company-data-root'),
+      title: 'Dados da empresa',
+      rows: COMPANY_DATA_ROWS,
+      onChange: (fieldId, value) => {
+        console.log('Campo alterado:', fieldId, value);
+      },
+    });
+
+    const simulationDatabase = new SimulationDatabase({
+      container: document.getElementById('simulation-database-root'),
+      title: 'Base de dados da simulação',
+      files: [
+        { id: 'file-1', name: 'NF-e_vendas_jan.xml', size: '25,4 MB' },
+        { id: 'file-2', name: 'NFS-e_servicos_fev.xml', size: '18,7 MB' },
+        { id: 'file-3', name: 'compras_trim1.zip', size: '42,3 MB' },
+      ],
+      toggles: [
+        { id: 'nfe-entrada', label: 'Incluir NF-e de entrada', active: true },
+        { id: 'nfe-saida', label: 'Incluir NF-e de saída', active: true },
+        { id: 'nfse', label: 'Incluir NFS-e', active: true },
+      ],
+      onFilesChange: (files) => {
+        console.log('Arquivos atualizados:', files);
+      },
+      onToggleChange: (toggleId, active) => {
+        console.log('Toggle alterado:', toggleId, active);
+      },
+    });
+
+    const scenarioParameters = new ScenarioParameters({
+      container: document.getElementById('scenario-parameters-root'),
+      title: 'Parâmetros do cenário',
+      years: [2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033],
+      selectedYear: 2033,
+      periods: [
+        { value: '12m', label: 'Últimos 12 meses' },
+        { value: '6m', label: 'Últimos 6 meses' },
+        { value: '3m', label: 'Últimos 3 meses' },
+      ],
+      selectedPeriod: '12m',
+      checkbox: {
+        id: 'creditos-aproveitaveis',
+        label: 'Considerar créditos aproveitáveis',
+        checked: true,
+      },
+      toggle: {
+        id: 'impacto-anual',
+        label: 'Projetar impacto anual',
+        active: true,
+      },
+      onChange: (fieldId, value) => {
+        console.log('Parâmetro alterado:', fieldId, value);
+      },
+    });
+
+    const simulationActions = new SimulationActions({
+      container: document.getElementById('simulation-actions-root'),
+      onAction: (actionId) => {
+        if (actionId === 'run') {
+          window.location.href = 'resultado-simulacao.html';
+          return;
+        }
+
+        console.log('Ação clicada:', actionId);
+      },
+    });
+
+    const SIMULATION_SUMMARY_ITEMS = [
+      {
+        id: 'empresa',
+        label: 'Empresa',
+        value: 'Empresa Exemplo Ltda',
+        icon: 'fa-regular fa-building',
+      },
+      {
+        id: 'regime',
+        label: 'Regime',
+        value: 'Lucro Presumido',
+        icon: 'fa-regular fa-circle-dot',
+      },
+      {
+        id: 'segmento',
+        label: 'Segmento',
+        value: 'Comércio',
+        icon: 'fa-regular fa-handshake',
+      },
+      {
+        id: 'periodo',
+        label: 'Período',
+        value: 'Últimos 12 meses',
+        icon: 'fa-regular fa-calendar',
+      },
+      {
+        id: 'ano-cenario',
+        label: 'Ano de cenário',
+        value: '2033',
+        icon: 'fa-regular fa-calendar-days',
+      },
+      {
+        id: 'documentos',
+        label: 'Documentos importados',
+        value: '128 arquivos',
+        icon: 'fa-regular fa-file',
+      },
+      {
+        id: 'cobertura',
+        label: 'Cobertura estimada',
+        value: '96,8% do faturamento',
+        icon: 'fa-regular fa-circle-question',
+      },
+    ];
+
+    const simulationSummary = new SimulationSummary({
+      container: document.getElementById('simulation-summary-root'),
+      title: 'Resumo da simulação',
+      headerIcon: 'fa-regular fa-file-lines',
+      items: SIMULATION_SUMMARY_ITEMS,
+      colors: {
+        title: '#1e3a5f',
+        label: '#1e3a5f',
+        value: '#1e3a5f',
+        icon: '#1e3a5f',
+        cardBg: '#faf8f5',
+        cardBorder: '#ebe6df',
+      },
+    });
+
+    const SIMULATION_PREVIEW_METRICS = [
+      {
+        id: 'economia',
+        label: 'Economia potencial estimada',
+        value: 'R$ 364 mil/ano',
+        valueColor: '#16a34a',
+      },
+      {
+        id: 'confianca',
+        label: 'Confiança preliminar',
+        value: '94%',
+        valueColor: '#7c3aed',
+      },
+      {
+        id: 'cobertura',
+        label: 'Cobertura dos dados',
+        value: '96,8%',
+        valueColor: '#2563eb',
+      },
+    ];
+
+    const simulationPreview = new SimulationPreview({
+      container: document.getElementById('simulation-preview-root'),
+      title: 'Prévia do resultado esperado',
+      headerIcon: 'fa-solid fa-wand-magic-sparkles',
+      metrics: SIMULATION_PREVIEW_METRICS,
+    });
+
+    const SIMULATION_PREMISES_ITEMS = [
+      {
+        id: 'base-xml',
+        text: 'Base em XML importado',
+        active: true,
+      },
+      {
+        id: 'regras-vigentes',
+        text: 'Regras vigentes: LC 214/2025',
+        active: true,
+      },
+      {
+        id: 'classificacao-fiscal',
+        text: 'Resultado sujeito à classificação fiscal',
+        active: true,
+      },
+    ];
+
+    const simulationPremises = new SimulationPremises({
+      container: document.getElementById('simulation-premises-root'),
+      title: 'Premissas da simulação',
+      headerIcon: 'fa-regular fa-clipboard',
+      items: SIMULATION_PREMISES_ITEMS,
+    });
+  </script>
+</body>
+</html>

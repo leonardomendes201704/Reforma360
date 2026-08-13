@@ -1,0 +1,81 @@
+/* Dashboard Identified Opportunities Component */
+.dashboard-identified-opportunities {
+  width: 100%;
+  min-width: 0;
+  padding: 1.25rem 1.5rem 1.125rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #ffffff;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard-identified-opportunities__header {
+  margin-bottom: 0.875rem;
+}
+
+.dashboard-identified-opportunities__title {
+  margin: 0;
+  font-size: clamp(1rem, 2vw, 1.125rem);
+  font-weight: 700;
+  color: #1e293b;
+  line-height: 1.3;
+}
+
+.dashboard-identified-opportunities__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dashboard-identified-opportunities__item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.875rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #ffffff;
+  box-sizing: border-box;
+}
+
+.dashboard-identified-opportunities__icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  background: var(--dio-icon-bg, #dcfce7);
+  color: var(--dio-icon-color, #16a34a);
+  font-size: 0.8125rem;
+}
+
+.dashboard-identified-opportunities__content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1875rem;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.dashboard-identified-opportunities__label {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #475569;
+  line-height: 1.35;
+}
+
+.dashboard-identified-opportunities__value {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #16a34a;
+  line-height: 1.3;
+}

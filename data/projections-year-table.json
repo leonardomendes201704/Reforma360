@@ -1,0 +1,94 @@
+{
+  "title": "Projeção por ano",
+  "infoTitle": "Projeção anual da carga tributária e economia estimada por ano",
+  "summaryTemplate": "Exibindo {total} anos de projeção",
+  "pagination": {
+    "page": 1,
+    "totalPages": 1,
+    "pageSize": 10,
+    "totalItems": 8,
+    "pageSizeOptions": [10, 20, 50]
+  },
+  "rows": [
+    {
+      "id": "2026",
+      "year": "2026",
+      "currentLoad": "R$ 20,76 mi",
+      "reformLoad": "R$ 20,33 mi",
+      "annualSavings": "R$ 0,43 mi",
+      "accumulated": "R$ 0,43 mi",
+      "status": "transicao",
+      "statusLabel": "Transição"
+    },
+    {
+      "id": "2027",
+      "year": "2027",
+      "currentLoad": "R$ 22,28 mi",
+      "reformLoad": "R$ 21,16 mi",
+      "annualSavings": "R$ 1,12 mi",
+      "accumulated": "R$ 1,55 mi",
+      "status": "transicao",
+      "statusLabel": "Transição"
+    },
+    {
+      "id": "2028",
+      "year": "2028",
+      "currentLoad": "R$ 23,90 mi",
+      "reformLoad": "R$ 22,37 mi",
+      "annualSavings": "R$ 1,53 mi",
+      "accumulated": "R$ 3,08 mi",
+      "status": "estavel",
+      "statusLabel": "Estável"
+    },
+    {
+      "id": "2029",
+      "year": "2029",
+      "currentLoad": "R$ 25,54 mi",
+      "reformLoad": "R$ 23,45 mi",
+      "annualSavings": "R$ 2,09 mi",
+      "accumulated": "R$ 5,17 mi",
+      "status": "estavel",
+      "statusLabel": "Estável"
+    },
+    {
+      "id": "2030",
+      "year": "2030",
+      "currentLoad": "R$ 26,92 mi",
+      "reformLoad": "R$ 24,33 mi",
+      "annualSavings": "R$ 2,59 mi",
+      "accumulated": "R$ 7,76 mi",
+      "status": "estavel",
+      "statusLabel": "Estável"
+    },
+    {
+      "id": "2031",
+      "year": "2031",
+      "currentLoad": "R$ 28,32 mi",
+      "reformLoad": "R$ 25,09 mi",
+      "annualSavings": "R$ 3,23 mi",
+      "accumulated": "R$ 10,99 mi",
+      "status": "estavel",
+      "statusLabel": "Estável"
+    },
+    {
+      "id": "2032",
+      "year": "2032",
+      "currentLoad": "R$ 29,02 mi",
+      "reformLoad": "R$ 25,77 mi",
+      "annualSavings": "R$ 3,25 mi",
+      "accumulated": "R$ 14,24 mi",
+      "status": "oportunidade",
+      "statusLabel": "Oportunidade"
+    },
+    {
+      "id": "2033",
+      "year": "2033",
+      "currentLoad": "R$ 29,60 mi",
+      "reformLoad": "R$ 27,11 mi",
+      "annualSavings": "R$ 2,48 mi",
+      "accumulated": "R$ 16,72 mi",
+      "status": "oportunidade",
+      "statusLabel": "Oportunidade"
+    }
+  ]
+}

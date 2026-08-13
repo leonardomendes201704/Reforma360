@@ -1,0 +1,117 @@
+/* Reports Library List — overrides sobre operations-list */
+.reports-library-list-table {
+  min-width: 64rem;
+}
+
+.reports-library-list-table .operations-list-table__document {
+  color: #2563eb;
+  font-weight: 600;
+  max-width: 14rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.reports-library-list-table td:nth-child(5),
+.reports-library-list-table th:nth-child(5) {
+  max-width: 8rem;
+}
+
+.reports-library-list-table td:nth-child(6),
+.reports-library-list-table th:nth-child(6) {
+  white-space: nowrap;
+}
+
+.operations-list-status--atualizado {
+  --status-bg: #ecfdf5;
+  --status-color: #16a34a;
+}
+
+.operations-list-status--em-revisao {
+  --status-bg: #fef9c3;
+  --status-color: #ca8a04;
+}
+
+.operations-list-status--compartilhado {
+  --status-bg: #eff6ff;
+  --status-color: #2563eb;
+}
+
+.operations-list-status--atencao-relatorio {
+  --status-bg: #fff7ed;
+  --status-color: #ea580c;
+}
+
+.operations-list-status--protegido {
+  --status-bg: #f1f5f9;
+  --status-color: #64748b;
+}
+
+.reports-library-list-card .operations-list-card__footer {
+  align-items: center;
+}
+
+.reports-library-list-card__footer-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+.reports-library-list-page-size {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.reports-library-list-page-size__select {
+  appearance: none;
+  min-width: 7.5rem;
+  padding: 0.4375rem 2rem 0.4375rem 0.75rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #475569;
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.reports-library-list-page-size__select:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 1px;
+}
+
+.reports-library-list-page-size__chevron {
+  position: absolute;
+  right: 0.625rem;
+  pointer-events: none;
+  color: #94a3b8;
+  font-size: 0.625rem;
+}
+
+.reports-library-list-page-size__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 900px) {
+  .reports-library-list-card .operations-list-card__footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .reports-library-list-card__footer-controls {
+    margin-left: 0;
+    justify-content: space-between;
+  }
+}

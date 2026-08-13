@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projeções - Reforma360</title>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../styles/page-layout.css">
+  <link rel="stylesheet" href="../components/app-sidebar/app-sidebar.css">
+  <link rel="stylesheet" href="../components/app-topbar/app-topbar.css">
+  <link rel="stylesheet" href="../components/operations-toolbar/operations-toolbar.css">
+  <link rel="stylesheet" href="../components/operations-kpi-cards/operations-kpi-cards.css">
+  <link rel="stylesheet" href="../styles/projections-charts-row.css">
+  <link rel="stylesheet" href="../components/projections-evolution-chart/projections-evolution-chart.css">
+  <link rel="stylesheet" href="../components/projections-scenarios-chart/projections-scenarios-chart.css">
+  <link rel="stylesheet" href="../components/projections-year-table/projections-year-table.css">
+  <link rel="stylesheet" href="../components/operations-insight-banners/operations-insight-banners.css">
+  <link rel="stylesheet" href="../components/operations-base-summary/operations-base-summary.css">
+  <link rel="stylesheet" href="../components/operations-next-actions/operations-next-actions.css">
+  <link rel="stylesheet" href="../components/projections-sensitivity/projections-sensitivity.css">
+</head>
+<body>
+  <main class="page-layout page-layout--content-stack">
+    <div id="app-sidebar-root" class="page-layout__nav"></div>
+
+    <div class="page-layout__body">
+      <div id="app-topbar-root" class="page-section"></div>
+
+      <div class="page-content">
+      <div class="page-content__full">
+        <header class="page-view-header page-section">
+          <h1 class="page-view-header__title">Projeções</h1>
+          <p class="page-view-header__subtitle">
+            Simule cenários futuros, acompanhe a evolução da carga tributária e projete o impacto financeiro da Reforma Tributária ao longo dos próximos anos.
+          </p>
+        </header>
+
+        <div id="projections-toolbar-root" class="page-section"></div>
+      </div>
+
+      <div class="page-content__columns">
+        <div class="page-main">
+          <div id="projections-kpi-root" class="page-section"></div>
+          <div class="projections-charts-row page-section">
+            <div id="projections-evolution-chart-root" class="projections-charts-row__item"></div>
+            <div id="projections-scenarios-chart-root" class="projections-charts-row__item"></div>
+          </div>
+          <div id="projections-year-table-root" class="page-section"></div>
+          <div id="projections-insight-banners-root" class="page-section"></div>
+        </div>
+        <aside class="page-sidebar" aria-label="Painel lateral de projeções">
+          <div id="projections-summary-root"></div>
+          <div id="projections-premises-root"></div>
+          <div id="projections-sensitivity-root"></div>
+          <div id="projections-next-actions-root"></div>
+        </aside>
+      </div>
+    </div>
+    </div>
+  </main>
+
+  <script src="../components/app-sidebar/app-sidebar.js"></script>
+  <script src="../components/app-topbar/app-topbar.js"></script>
+  <script src="../components/operations-toolbar/operations-toolbar.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+  <script src="../components/operations-kpi-cards/operations-kpi-cards.js"></script>
+  <script src="../components/projections-evolution-chart/projections-evolution-chart.js"></script>
+  <script src="../components/projections-scenarios-chart/projections-scenarios-chart.js"></script>
+  <script src="../components/projections-year-table/projections-year-table.js"></script>
+  <script src="../components/operations-insight-banners/operations-insight-banners.js"></script>
+  <script src="../components/operations-base-summary/operations-base-summary.js"></script>
+  <script src="../components/operations-next-actions/operations-next-actions.js"></script>
+  <script src="../components/projections-sensitivity/projections-sensitivity.js"></script>
+  <script src="../scripts/app-shell.js"></script>
+  <script>
+    createAppSidebar('projecoes');
+    createAppTopbar();
+
+    const projectionsToolbar = new OperationsToolbar({
+      container: document.getElementById('projections-toolbar-root'),
+      ariaLabel: 'Filtros e ações de projeções',
+      showSearch: false,
+      filters: [
+        {
+          id: 'cenario',
+          label: 'Cenário',
+          value: 'base',
+          options: [
+            { value: 'base', label: 'Base' },
+            { value: 'otimista', label: 'Otimista' },
+            { value: 'pessimista', label: 'Pessimista' },
+          ],
+        },
+        {
+          id: 'horizonte',
+          label: 'Horizonte',
+          value: '2026-2033',
+          options: [
+            { value: '2026-2033', label: '2026–2033' },
+            { value: '2026-2030', label: '2026–2030' },
+            { value: '2031-2033', label: '2031–2033' },
+          ],
+        },
+        {
+          id: 'segmento',
+          label: 'Segmento',
+          value: 'comercio',
+          options: [
+            { value: 'comercio', label: 'Comércio' },
+            { value: 'industria', label: 'Indústria' },
+            { value: 'servicos', label: 'Serviços' },
+          ],
+        },
+        {
+          id: 'premissas',
+          label: 'Premissas',
+          value: 'padrao',
+          dividerBefore: true,
+          options: [
+            { value: 'padrao', label: 'Padrão' },
+            { value: 'conservador', label: 'Conservador' },
+            { value: 'agressivo', label: 'Agressivo' },
+          ],
+        },
+      ],
+      actions: [
+        {
+          id: 'export-projection',
+          label: 'Exportar projeção',
+          variant: 'outline',
+          icon: 'fa-solid fa-file-arrow-up',
+        },
+      ],
+      onFilterChange: (filterId, value) => {
+        console.log('Filtro alterado:', filterId, value);
+      },
+      onAction: (actionId) => {
+        console.log('Ação:', actionId);
+      },
+    });
+
+    const projectionsKpiCards = new OperationsKpiCards({
+      container: document.getElementById('projections-kpi-root'),
+      ariaLabel: 'Indicadores de projeções',
+      columns: 5,
+      items: [
+        {
+          id: 'economia-acumulada',
+          label: 'Economia projetada acumulada',
+          value: 'R$ 2,48 mi',
+          subtitle: '2027 a 2033',
+          icon: 'fa-solid fa-chart-column',
+          iconBg: '#ecfdf5',
+          valueColor: '#16a34a',
+        },
+        {
+          id: 'carga-atual',
+          label: 'Carga atual projetada',
+          value: 'R$ 29,6 mi',
+          icon: 'fa-solid fa-chart-line',
+          iconBg: '#eff6ff',
+          valueColor: '#2563eb',
+        },
+        {
+          id: 'carga-reforma',
+          label: 'Carga com reforma',
+          value: 'R$ 27,1 mi',
+          icon: 'fa-solid fa-wallet',
+          iconBg: '#ecfeff',
+          valueColor: '#0891b2',
+        },
+        {
+          id: 'impacto-margem',
+          label: 'Impacto na margem',
+          value: '+ 2,3 p.p.',
+          icon: 'fa-solid fa-circle-dollar-to-slot',
+          iconBg: '#ecfdf5',
+          valueColor: '#16a34a',
+        },
+        {
+          id: 'confianca',
+          label: 'Confiança da projeção',
+          value: '91%',
+          icon: 'fa-solid fa-shield-check',
+          iconBg: '#f5f3ff',
+          valueColor: '#7c3aed',
+        },
+      ],
+    });
+
+    const projectionsEvolutionChart = new ProjectionsEvolutionChart({
+      container: document.getElementById('projections-evolution-chart-root'),
+      dataUrl: '../data/projections-evolution-chart.json',
+    });
+
+    const projectionsScenariosChart = new ProjectionsScenariosChart({
+      container: document.getElementById('projections-scenarios-chart-root'),
+      dataUrl: '../data/projections-scenarios-chart.json',
+    });
+
+    const projectionsYearTable = new ProjectionsYearTable({
+      container: document.getElementById('projections-year-table-root'),
+      dataUrl: '../data/projections-year-table.json',
+      onPageChange: (page) => {
+        console.log('Página:', page);
+      },
+      onPageSizeChange: (pageSize) => {
+        console.log('Itens por página:', pageSize);
+      },
+      onRowAction: (rowId) => {
+        console.log('Ver análise:', rowId);
+      },
+    });
+
+    const projectionsInsightBanners = new OperationsInsightBanners({
+      container: document.getElementById('projections-insight-banners-root'),
+      ariaLabel: 'Informações de projeções',
+      items: [
+        {
+          id: 'economia-acumulada',
+          variant: 'success',
+          title: 'Economia acumulada projetada',
+          text: 'R$ 2,48 mi até 2033 considerando o cenário base.',
+          icon: 'fa-solid fa-check',
+          iconStyle: 'circle',
+        },
+        {
+          id: 'memoria-premissas',
+          variant: 'info',
+          title: 'Memória e premissas',
+          text: 'Consulte as bases, regras e hipóteses utilizadas nesta projeção.',
+          icon: 'fa-regular fa-file-lines',
+          iconStyle: 'square',
+          action: {
+            id: 'ver-memoria',
+            label: 'Ver memória',
+          },
+        },
+      ],
+      onAction: (actionId) => {
+        console.log('Ação do banner:', actionId);
+      },
+    });
+
+    const projectionsSummary = new OperationsBaseSummary({
+      container: document.getElementById('projections-summary-root'),
+      title: 'Resumo das projeções',
+      headerIcon: 'fa-regular fa-file-lines',
+      items: [
+        {
+          id: 'empresa',
+          label: 'Empresa:',
+          value: 'Empresa Exemplo Ltda',
+          icon: 'fa-regular fa-building',
+        },
+        {
+          id: 'horizonte',
+          label: 'Horizonte:',
+          value: '2026–2033',
+          icon: 'fa-regular fa-clock',
+        },
+        {
+          id: 'cenario-base',
+          label: 'Cenário base:',
+          value: 'Comércio / Lucro Presumido',
+          icon: 'fa-solid fa-compass',
+        },
+        {
+          id: 'cobertura',
+          label: 'Cobertura:',
+          value: '96,8% do faturamento',
+          icon: 'fa-solid fa-shield-check',
+        },
+        {
+          id: 'economia-acumulada',
+          label: 'Economia acumulada:',
+          value: 'R$ 2,48 mi',
+          icon: 'fa-solid fa-coins',
+          valueColor: '#2563eb',
+        },
+      ],
+    });
+
+    const projectionsPremises = new OperationsNextActions({
+      container: document.getElementById('projections-premises-root'),
+      title: 'Premissas utilizadas',
+      headerIcon: 'fa-solid fa-circle-check',
+      items: [
+        { id: 'crescimento-receita', text: 'Crescimento anual da receita: 6%' },
+        { id: 'mix-fornecedores', text: 'Mix de fornecedores mantido' },
+        { id: 'creditos-elegiveis', text: 'Créditos elegíveis considerados' },
+        { id: 'regras-vigentes', text: 'Regras vigentes: LC 214/2025' },
+      ],
+    });
+
+    const projectionsSensitivity = new ProjectionsSensitivity({
+      container: document.getElementById('projections-sensitivity-root'),
+    });
+
+    const projectionsNextActions = new OperationsNextActions({
+      container: document.getElementById('projections-next-actions-root'),
+      headerIcon: 'fa-regular fa-clipboard',
+      items: [
+        { id: 'validar-premissas', text: 'Validar premissas com financeiro' },
+        { id: 'simular-otimista', text: 'Simular cenário otimista' },
+        { id: 'revisar-repasse', text: 'Revisar repasse de preço' },
+        { id: 'exportar-relatorio', text: 'Exportar relatório executivo' },
+      ],
+    });
+  </script>
+</body>
+</html>

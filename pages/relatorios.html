@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relatórios - Reforma360</title>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../styles/page-layout.css">
+  <link rel="stylesheet" href="../components/app-sidebar/app-sidebar.css">
+  <link rel="stylesheet" href="../components/app-topbar/app-topbar.css">
+  <link rel="stylesheet" href="../components/operations-toolbar/operations-toolbar.css">
+  <link rel="stylesheet" href="../components/operations-kpi-cards/operations-kpi-cards.css">
+  <link rel="stylesheet" href="../components/reports-most-used/reports-most-used.css">
+  <link rel="stylesheet" href="../components/operations-list/operations-list.css">
+  <link rel="stylesheet" href="../components/reports-library-list/reports-library-list.css">
+  <link rel="stylesheet" href="../components/operations-insight-banners/operations-insight-banners.css">
+  <link rel="stylesheet" href="../components/operations-base-summary/operations-base-summary.css">
+  <link rel="stylesheet" href="../components/reports-top-types/reports-top-types.css">
+  <link rel="stylesheet" href="../components/reports-schedules/reports-schedules.css">
+  <link rel="stylesheet" href="../components/operations-next-actions/operations-next-actions.css">
+</head>
+<body>
+  <main class="page-layout page-layout--content-stack">
+    <div id="app-sidebar-root" class="page-layout__nav"></div>
+
+    <div class="page-layout__body">
+      <div id="app-topbar-root" class="page-section"></div>
+
+      <div class="page-content">
+      <div class="page-content__full">
+        <header class="page-view-header page-section">
+          <h1 class="page-view-header__title">Relatórios</h1>
+          <p class="page-view-header__subtitle">
+            Gere, acompanhe e compartilhe relatórios executivos, analíticos e operacionais da simulação da Reforma Tributária.
+          </p>
+        </header>
+
+        <div id="reports-toolbar-root" class="page-section"></div>
+      </div>
+
+      <div class="page-content__columns">
+        <div class="page-main">
+          <div id="reports-kpi-root" class="page-section"></div>
+          <div id="reports-most-used-root" class="page-section"></div>
+          <div id="reports-library-list-root" class="page-section"></div>
+          <div id="reports-insight-banners-root" class="page-section"></div>
+        </div>
+        <aside class="page-sidebar" aria-label="Painel lateral de relatórios">
+          <div id="reports-summary-root"></div>
+          <div id="reports-top-types-root"></div>
+          <div id="reports-schedules-root"></div>
+          <div id="reports-next-actions-root"></div>
+        </aside>
+      </div>
+    </div>
+    </div>
+  </main>
+
+  <script src="../components/app-sidebar/app-sidebar.js"></script>
+  <script src="../components/app-topbar/app-topbar.js"></script>
+  <script src="../components/operations-toolbar/operations-toolbar.js"></script>
+  <script src="../components/operations-kpi-cards/operations-kpi-cards.js"></script>
+  <script src="../components/reports-most-used/reports-most-used.js"></script>
+  <script src="../components/reports-library-list/reports-library-list.js"></script>
+  <script src="../components/operations-insight-banners/operations-insight-banners.js"></script>
+  <script src="../components/operations-base-summary/operations-base-summary.js"></script>
+  <script src="../components/reports-top-types/reports-top-types.js"></script>
+  <script src="../components/reports-schedules/reports-schedules.js"></script>
+  <script src="../components/operations-next-actions/operations-next-actions.js"></script>
+  <script src="../scripts/app-shell.js"></script>
+  <script>
+    createAppSidebar('relatorios');
+    createAppTopbar();
+
+    const reportsToolbar = new OperationsToolbar({
+      container: document.getElementById('reports-toolbar-root'),
+      ariaLabel: 'Filtros e ações de relatórios',
+      searchPlaceholder: 'Buscar por relatório, categoria ou período',
+      filters: [
+        {
+          id: 'tipo',
+          label: 'Tipo',
+          value: 'todos',
+          options: [
+            { value: 'todos', label: 'Todos' },
+            { value: 'executivo', label: 'Executivo' },
+            { value: 'analitico', label: 'Analítico' },
+            { value: 'operacional', label: 'Operacional' },
+          ],
+        },
+        {
+          id: 'periodo',
+          label: 'Período',
+          value: '12m',
+          options: [
+            { value: '12m', label: 'Últimos 12 meses' },
+            { value: '6m', label: 'Últimos 6 meses' },
+            { value: '3m', label: 'Últimos 3 meses' },
+          ],
+        },
+        {
+          id: 'categoria',
+          label: 'Categoria',
+          value: 'todos',
+          options: [
+            { value: 'todos', label: 'Todos' },
+            { value: 'simulacao', label: 'Simulação' },
+            { value: 'creditos', label: 'Créditos' },
+            { value: 'oportunidades', label: 'Oportunidades' },
+            { value: 'projecoes', label: 'Projeções' },
+          ],
+        },
+        {
+          id: 'status',
+          label: 'Status',
+          value: 'todos',
+          options: [
+            { value: 'todos', label: 'Todos' },
+            { value: 'disponivel', label: 'Disponível' },
+            { value: 'processando', label: 'Processando' },
+            { value: 'erro', label: 'Com erro' },
+          ],
+        },
+      ],
+      actions: [
+        {
+          id: 'export-reports',
+          label: 'Exportar relatórios',
+          variant: 'outline',
+          icon: 'fa-solid fa-file-arrow-down',
+        },
+      ],
+      onSearchChange: (value) => {
+        console.log('Busca:', value);
+      },
+      onFilterChange: (filterId, value) => {
+        console.log('Filtro alterado:', filterId, value);
+      },
+      onAction: (actionId) => {
+        console.log('Ação:', actionId);
+      },
+    });
+
+    const reportsKpiCards = new OperationsKpiCards({
+      container: document.getElementById('reports-kpi-root'),
+      ariaLabel: 'Indicadores de relatórios',
+      columns: 4,
+      items: [
+        {
+          id: 'relatorios-gerados',
+          label: 'Relatórios gerados',
+          value: '248',
+          subtitle: 'biblioteca disponível',
+          icon: 'fa-regular fa-file-lines',
+          iconBg: '#eff6ff',
+          valueColor: '#2563eb',
+        },
+        {
+          id: 'relatorios-executivos',
+          label: 'Relatórios executivos',
+          value: '64',
+          subtitle: 'prontos para diretoria',
+          icon: 'fa-solid fa-file-invoice',
+          iconBg: '#ecfeff',
+          valueColor: '#0891b2',
+        },
+        {
+          id: 'compartilhados',
+          label: 'Compartilhados',
+          value: '118',
+          subtitle: 'com times e clientes',
+          icon: 'fa-solid fa-share-nodes',
+          iconBg: '#ecfdf5',
+          valueColor: '#16a34a',
+        },
+        {
+          id: 'agendados',
+          label: 'Agendados',
+          value: '27',
+          subtitle: 'envio automático',
+          icon: 'fa-regular fa-calendar-check',
+          iconBg: '#fff7ed',
+          valueColor: '#ea580c',
+        },
+      ],
+    });
+
+    const reportsMostUsed = new ReportsMostUsed({
+      container: document.getElementById('reports-most-used-root'),
+    });
+
+    const reportsLibraryList = new ReportsLibraryList({
+      container: document.getElementById('reports-library-list-root'),
+      onViewModeChange: (mode) => {
+        console.log('Modo de visualização:', mode);
+      },
+      onPageChange: (page) => {
+        console.log('Página:', page);
+      },
+      onPageSizeChange: (pageSize) => {
+        console.log('Itens por página:', pageSize);
+      },
+      onRowAction: (rowId) => {
+        console.log('Ver detalhes:', rowId);
+      },
+      onSelectionChange: (selectedIds) => {
+        console.log('Selecionados:', selectedIds);
+      },
+    });
+
+    const reportsInsightBanners = new OperationsInsightBanners({
+      container: document.getElementById('reports-insight-banners-root'),
+      ariaLabel: 'Informações de relatórios',
+      items: [
+        {
+          id: 'relatorios-prontos',
+          variant: 'success',
+          title: 'Relatórios prontos para decisão',
+          text: '248 relatórios disponíveis com base nas simulações e análises da empresa.',
+          icon: 'fa-solid fa-check',
+          iconStyle: 'circle',
+        },
+        {
+          id: 'memoria-rastreabilidade',
+          variant: 'info',
+          title: 'Memória e rastreabilidade',
+          text: 'Cada relatório possui fonte, premissas e histórico de geração consultável.',
+          icon: 'fa-regular fa-file-lines',
+          iconStyle: 'square',
+          action: {
+            id: 'ver-historico',
+            label: 'Ver histórico',
+          },
+        },
+      ],
+      onAction: (actionId) => {
+        console.log('Ação do banner:', actionId);
+      },
+    });
+
+    const reportsSummary = new OperationsBaseSummary({
+      container: document.getElementById('reports-summary-root'),
+      title: 'Resumo dos relatórios',
+      headerIcon: 'fa-regular fa-file-lines',
+      items: [
+        {
+          id: 'empresa',
+          label: 'Empresa:',
+          value: 'Empresa Exemplo Ltda',
+          icon: 'fa-regular fa-building',
+        },
+        {
+          id: 'periodo',
+          label: 'Período:',
+          value: 'Últimos 12 meses',
+          icon: 'fa-regular fa-clock',
+        },
+        {
+          id: 'cobertura',
+          label: 'Cobertura:',
+          value: '96,8% do faturamento',
+          icon: 'fa-solid fa-shield-check',
+        },
+        {
+          id: 'relatorios-ativos',
+          label: 'Relatórios ativos:',
+          value: '248',
+          icon: 'fa-solid fa-file-lines',
+        },
+        {
+          id: 'ultima-geracao',
+          label: 'Última geração:',
+          value: '13/08/2033 09:12',
+          icon: 'fa-regular fa-calendar',
+        },
+      ],
+    });
+
+    const reportsTopTypes = new ReportsTopTypes({
+      container: document.getElementById('reports-top-types-root'),
+      onAction: (actionId) => {
+        console.log('Ação tipos mais gerados:', actionId);
+      },
+    });
+
+    const reportsSchedules = new ReportsSchedules({
+      container: document.getElementById('reports-schedules-root'),
+    });
+
+    const reportsNextActions = new OperationsNextActions({
+      container: document.getElementById('reports-next-actions-root'),
+      headerIcon: 'fa-regular fa-calendar-check',
+      items: [
+        { id: 'gerar-executivo', text: 'Gerar relatório executivo atualizado' },
+        { id: 'compartilhar-diretoria', text: 'Compartilhar relatório com diretoria' },
+        { id: 'revisar-atencao', text: 'Revisar relatórios em atenção' },
+        { id: 'exportar-pdf', text: 'Exportar pacote PDF consolidado' },
+      ],
+    });
+  </script>
+</body>
+</html>

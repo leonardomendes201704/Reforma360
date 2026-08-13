@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Memória de cálculo - Reforma360</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../styles/memoria-calculo-print.css">
+
+</head>
+
+<body class="memoria-calculo-page">
+
+  <div class="memoria-calculo-toolbar no-print">
+
+    <p class="memoria-calculo-toolbar__title">Pré-visualização — Memória de cálculo</p>
+
+    <div class="memoria-calculo-toolbar__actions">
+
+      <a href="resultado-simulacao.html" class="memoria-calculo-toolbar__btn memoria-calculo-toolbar__btn--outline">
+
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+
+        Voltar ao resultado
+
+      </a>
+
+      <button type="button" class="memoria-calculo-toolbar__btn memoria-calculo-toolbar__btn--primary" id="btn-print">
+
+        <i class="fa-solid fa-print" aria-hidden="true"></i>
+
+        Imprimir
+
+      </button>
+
+    </div>
+
+  </div>
+
+
+
+  <div class="memoria-calculo-page__canvas">
+
+    <article class="memoria-calculo-document" aria-label="Memória de cálculo">
+
+      <header class="mcc-header">
+
+        <div class="mcc-header__intro">
+
+          <p class="mcc-brand">Reforma<span>.360</span></p>
+
+          <h1 class="mcc-header__title">Memória de cálculo</h1>
+
+          <p class="mcc-header__subtitle">Detalhamento técnico da simulação da Reforma Tributária</p>
+
+        </div>
+
+        <ul class="mcc-meta">
+
+          <li class="mcc-meta__item">
+
+            <i class="fa-regular fa-building mcc-meta__icon" aria-hidden="true"></i>
+
+            <span><span class="mcc-meta__label">Empresa:</span> <span class="mcc-meta__value">Empresa Exemplo Ltda</span></span>
+
+          </li>
+
+          <li class="mcc-meta__item">
+
+            <i class="fa-regular fa-id-card mcc-meta__icon" aria-hidden="true"></i>
+
+            <span><span class="mcc-meta__label">CNPJ:</span> <span class="mcc-meta__value">12.345.678/0001-90</span></span>
+
+          </li>
+
+          <li class="mcc-meta__item">
+
+            <i class="fa-regular fa-calendar-days mcc-meta__icon" aria-hidden="true"></i>
+
+            <span><span class="mcc-meta__label">Cenário:</span> <span class="mcc-meta__value">2033</span></span>
+
+          </li>
+
+          <li class="mcc-meta__item">
+
+            <i class="fa-regular fa-file-lines mcc-meta__icon" aria-hidden="true"></i>
+
+            <span><span class="mcc-meta__label">Regime:</span> <span class="mcc-meta__value">Lucro Presumido</span></span>
+
+          </li>
+
+          <li class="mcc-meta__item">
+
+            <i class="fa-solid fa-tag mcc-meta__icon" aria-hidden="true"></i>
+
+            <span><span class="mcc-meta__label">Segmento:</span> <span class="mcc-meta__value">Comércio</span></span>
+
+          </li>
+
+          <li class="mcc-meta__item">
+
+            <i class="fa-regular fa-calendar mcc-meta__icon" aria-hidden="true"></i>
+
+            <span><span class="mcc-meta__label">Período analisado:</span> <span class="mcc-meta__value">Últimos 12 meses</span></span>
+
+          </li>
+
+          <li class="mcc-meta__item">
+
+            <i class="fa-regular fa-clock mcc-meta__icon" aria-hidden="true"></i>
+
+            <span><span class="mcc-meta__label">Data de geração:</span> <span class="mcc-meta__value">13/08/2033 09:12</span></span>
+
+          </li>
+
+          <li class="mcc-meta__item">
+
+            <i class="fa-solid fa-scale-balanced mcc-meta__icon" aria-hidden="true"></i>
+
+            <span><span class="mcc-meta__label">Versão das regras:</span> <span class="mcc-meta__value">LC 214/2025</span></span>
+
+          </li>
+
+        </ul>
+
+      </header>
+
+
+
+      <section class="mcc-section" aria-labelledby="mcc-section-1">
+
+        <h2 class="mcc-section__title" id="mcc-section-1">1. Resumo da simulação</h2>
+
+        <div class="mcc-kpi-row">
+
+          <div class="mcc-kpi">
+
+            <i class="fa-solid fa-arrow-trend-down mcc-kpi__icon" aria-hidden="true"></i>
+
+            <span class="mcc-kpi__label">Economia estimada anual</span>
+
+            <strong class="mcc-kpi__value mcc-kpi__value--success">R$ 364.280</strong>
+
+          </div>
+
+          <div class="mcc-kpi">
+
+            <i class="fa-solid fa-chart-pie mcc-kpi__icon" aria-hidden="true"></i>
+
+            <span class="mcc-kpi__label">Carga atual</span>
+
+            <strong class="mcc-kpi__value">R$ 4,19 mi</strong>
+
+          </div>
+
+          <div class="mcc-kpi">
+
+            <i class="fa-solid fa-chart-column mcc-kpi__icon" aria-hidden="true"></i>
+
+            <span class="mcc-kpi__label">Carga projetada</span>
+
+            <strong class="mcc-kpi__value">R$ 3,82 mi</strong>
+
+          </div>
+
+          <div class="mcc-kpi">
+
+            <i class="fa-solid fa-wallet mcc-kpi__icon" aria-hidden="true"></i>
+
+            <span class="mcc-kpi__label">Créditos aproveitáveis</span>
+
+            <strong class="mcc-kpi__value mcc-kpi__value--success">R$ 512 mil</strong>
+
+          </div>
+
+          <div class="mcc-kpi">
+
+            <i class="fa-solid fa-shield-check mcc-kpi__icon" aria-hidden="true"></i>
+
+            <span class="mcc-kpi__label">Confiança da simulação</span>
+
+            <strong class="mcc-kpi__value">94%</strong>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+
+      <section class="mcc-section" aria-labelledby="mcc-section-2">
+
+        <h2 class="mcc-section__title" id="mcc-section-2">2. Base de dados considerada</h2>
+
+        <div class="mcc-database-grid">
+
+          <div class="mcc-database-col">
+
+            <div class="mcc-database-item">
+
+              <i class="fa-regular fa-file-lines mcc-database-item__icon" aria-hidden="true"></i>
+
+              <span><span class="mcc-database-item__label">Documentos analisados:</span> 128</span>
+
+            </div>
+
+            <div class="mcc-database-item">
+
+              <i class="fa-regular fa-file-code mcc-database-item__icon" aria-hidden="true"></i>
+
+              <span><span class="mcc-database-item__label">NF-e de saída:</span> 84 arquivos</span>
+
+            </div>
+
+          </div>
+
+          <div class="mcc-database-col">
+
+            <div class="mcc-database-item">
+
+              <i class="fa-regular fa-file-code mcc-database-item__icon" aria-hidden="true"></i>
+
+              <span><span class="mcc-database-item__label">NF-e de entrada:</span> 32 arquivos</span>
+
+            </div>
+
+            <div class="mcc-database-item">
+
+              <i class="fa-regular fa-file-lines mcc-database-item__icon" aria-hidden="true"></i>
+
+              <span><span class="mcc-database-item__label">NFS-e:</span> 12 arquivos</span>
+
+            </div>
+
+          </div>
+
+          <div class="mcc-database-col">
+
+            <div class="mcc-database-item">
+
+              <i class="fa-solid fa-chart-line mcc-database-item__icon" aria-hidden="true"></i>
+
+              <span><span class="mcc-database-item__label">Cobertura do faturamento:</span> 96,8%</span>
+
+            </div>
+
+            <div class="mcc-database-item">
+
+              <i class="fa-regular fa-clock mcc-database-item__icon" aria-hidden="true"></i>
+
+              <span><span class="mcc-database-item__label">Última importação:</span> 13/08/2033 08:42</span>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+
+      <div class="mcc-columns mcc-columns--spaced">
+
+        <section class="mcc-section" aria-labelledby="mcc-section-3">
+
+          <h2 class="mcc-section__title" id="mcc-section-3">3. Memória do cálculo — cenário atual</h2>
+
+          <div class="mcc-table-wrap">
+
+            <table class="mcc-table">
+
+              <thead>
+
+                <tr>
+
+                  <th scope="col">Tributo</th>
+
+                  <th scope="col">Base de cálculo</th>
+
+                  <th scope="col">Alíquota efetiva</th>
+
+                  <th scope="col">Valor apurado</th>
+
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>PIS/COFINS</td>
+
+                  <td>R$ 48,2 mi</td>
+
+                  <td>9,25%</td>
+
+                  <td>R$ 1,05 mi</td>
+
+                </tr>
+
+                <tr>
+
+                  <td>ICMS</td>
+
+                  <td>R$ 50,0 mi</td>
+
+                  <td>4,40%</td>
+
+                  <td>R$ 2,20 mi</td>
+
+                </tr>
+
+                <tr>
+
+                  <td>ISS</td>
+
+                  <td>R$ 8,1 mi</td>
+
+                  <td>5,00%</td>
+
+                  <td>R$ 0,65 mi</td>
+
+                </tr>
+
+                <tr>
+
+                  <td>IPI</td>
+
+                  <td>R$ 3,6 mi</td>
+
+                  <td>8,00%</td>
+
+                  <td>R$ 0,29 mi</td>
+
+                </tr>
+
+              </tbody>
+
+              <tfoot>
+
+                <tr class="mcc-table__footer mcc-table__footer--primary">
+
+                  <td colspan="3">Total do cenário atual</td>
+
+                  <td>R$ 4,19 mi</td>
+
+                </tr>
+
+              </tfoot>
+
+            </table>
+
+          </div>
+
+        </section>
+
+
+
+        <section class="mcc-section" aria-labelledby="mcc-section-4">
+
+          <h2 class="mcc-section__title" id="mcc-section-4">4. Memória do cálculo — reforma tributária</h2>
+
+          <div class="mcc-table-wrap">
+
+            <table class="mcc-table">
+
+              <thead>
+
+                <tr>
+
+                  <th scope="col">Tributo</th>
+
+                  <th scope="col">Base de cálculo</th>
+
+                  <th scope="col">Alíquota efetiva</th>
+
+                  <th scope="col">Valor apurado</th>
+
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>CBS</td>
+
+                  <td>R$ 48,2 mi</td>
+
+                  <td>2,95%</td>
+
+                  <td>R$ 1,42 mi</td>
+
+                </tr>
+
+                <tr>
+
+                  <td>IBS</td>
+
+                  <td>R$ 50,0 mi</td>
+
+                  <td>4,36%</td>
+
+                  <td>R$ 2,18 mi</td>
+
+                </tr>
+
+                <tr>
+
+                  <td>IS</td>
+
+                  <td>R$ 3,6 mi</td>
+
+                  <td>6,11%</td>
+
+                  <td>R$ 0,22 mi</td>
+
+                </tr>
+
+              </tbody>
+
+              <tfoot>
+
+                <tr class="mcc-table__footer mcc-table__footer--teal">
+
+                  <td colspan="3">Subtotal bruto</td>
+
+                  <td>R$ 3,82 mi</td>
+
+                </tr>
+
+              </tfoot>
+
+            </table>
+
+          </div>
+
+        </section>
+
+      </div>
+
+
+
+      <div class="mcc-columns mcc-columns--spaced">
+
+        <section class="mcc-section" aria-labelledby="mcc-section-5">
+
+          <h2 class="mcc-section__title" id="mcc-section-5">5. Créditos aproveitáveis</h2>
+
+          <div class="mcc-table-wrap">
+
+            <table class="mcc-table">
+
+              <thead>
+
+                <tr>
+
+                  <th scope="col">Origem</th>
+
+                  <th scope="col">Valor potencial</th>
+
+                  <th scope="col">Status</th>
+
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>Insummos — CBS</td>
+
+                  <td>R$ 184.200</td>
+
+                  <td><span class="mcc-badge mcc-badge--success">Elegível</span></td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Serviços tomados — IBS</td>
+
+                  <td>R$ 97.500</td>
+
+                  <td><span class="mcc-badge mcc-badge--success">Elegível</span></td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Ativo imobilizado</td>
+
+                  <td>R$ 63.800</td>
+
+                  <td><span class="mcc-badge mcc-badge--warning">Em validação</span></td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Energia elétrica</td>
+
+                  <td>R$ 41.200</td>
+
+                  <td><span class="mcc-badge mcc-badge--success">Elegível</span></td>
+
+                </tr>
+
+              </tbody>
+
+              <tfoot>
+
+                <tr class="mcc-table__footer mcc-table__footer--success">
+
+                  <td>Total de créditos</td>
+
+                  <td colspan="2">R$ 512 mil</td>
+
+                </tr>
+
+              </tfoot>
+
+            </table>
+
+          </div>
+
+        </section>
+
+
+
+        <section class="mcc-section" aria-labelledby="mcc-section-6">
+
+          <h2 class="mcc-section__title" id="mcc-section-6">6. Composição do impacto</h2>
+
+          <ul class="mcc-impact-list">
+
+            <li class="mcc-impact-list__item">
+
+              <span class="mcc-impact-list__label">Carga atual</span>
+
+              <span class="mcc-impact-list__value mcc-impact-list__value--primary">R$ 4,19 mi</span>
+
+            </li>
+
+            <li class="mcc-impact-list__item">
+
+              <span class="mcc-impact-list__label">Novos créditos</span>
+
+              <span class="mcc-impact-list__value mcc-impact-list__value--success">+ R$ 0,51 mi</span>
+
+            </li>
+
+            <li class="mcc-impact-list__item">
+
+              <span class="mcc-impact-list__label">Redução produto A</span>
+
+              <span class="mcc-impact-list__value mcc-impact-list__value--danger">- R$ 0,80 mi</span>
+
+            </li>
+
+            <li class="mcc-impact-list__item">
+
+              <span class="mcc-impact-list__label">Impacto produto B</span>
+
+              <span class="mcc-impact-list__value mcc-impact-list__value--danger">- R$ 0,28 mi</span>
+
+            </li>
+
+            <li class="mcc-impact-list__item">
+
+              <span class="mcc-impact-list__label">Fornecedor C</span>
+
+              <span class="mcc-impact-list__value mcc-impact-list__value--danger">- R$ 0,10 mi</span>
+
+            </li>
+
+            <li class="mcc-impact-list__item">
+
+              <span class="mcc-impact-list__label">Carga final</span>
+
+              <span class="mcc-impact-list__value mcc-impact-list__value--teal">R$ 3,82 mi</span>
+
+            </li>
+
+            <li class="mcc-impact-list__item">
+
+              <span class="mcc-impact-list__label">Economia estimada</span>
+
+              <span class="mcc-impact-list__value mcc-impact-list__value--success">R$ 364.280 / ano</span>
+
+            </li>
+
+          </ul>
+
+        </section>
+
+      </div>
+
+
+
+      <section class="mcc-section" aria-labelledby="mcc-section-7">
+
+        <h2 class="mcc-section__title" id="mcc-section-7">7. Detalhamento por operação</h2>
+
+        <div class="mcc-table-wrap">
+
+          <table class="mcc-table">
+
+            <thead>
+
+              <tr>
+
+                <th scope="col">Operação</th>
+
+                <th scope="col">Atual</th>
+
+                <th scope="col">Reforma</th>
+
+                <th scope="col">Impacto</th>
+
+              </tr>
+
+            </thead>
+
+            <tbody>
+
+              <tr>
+
+                <td>Produto A</td>
+
+                <td>R$ 31.200</td>
+
+                <td>R$ 25.800</td>
+
+                <td><span class="mcc-impact--savings">- R$ 5.400</span></td>
+
+              </tr>
+
+              <tr>
+
+                <td>Produto B</td>
+
+                <td>R$ 18.900</td>
+
+                <td>R$ 21.100</td>
+
+                <td><span class="mcc-impact--increase">+ R$ 2.200</span></td>
+
+              </tr>
+
+              <tr>
+
+                <td>Serviço C</td>
+
+                <td>R$ 9.200</td>
+
+                <td>R$ 7.100</td>
+
+                <td><span class="mcc-impact--savings">- R$ 2.100</span></td>
+
+              </tr>
+
+              <tr>
+
+                <td>Produto D</td>
+
+                <td>R$ 42.000</td>
+
+                <td>R$ 39.300</td>
+
+                <td><span class="mcc-impact--savings">- R$ 2.700</span></td>
+
+              </tr>
+
+              <tr>
+
+                <td>Serviço E</td>
+
+                <td>R$ 14.600</td>
+
+                <td>R$ 16.900</td>
+
+                <td><span class="mcc-impact--increase">+ R$ 2.300</span></td>
+
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </section>
+
+
+
+      <section class="mcc-section" aria-labelledby="mcc-section-8">
+
+        <h2 class="mcc-section__title" id="mcc-section-8">8. Premissas e observações</h2>
+
+        <div class="mcc-premises">
+
+          <ul class="mcc-premises__grid">
+
+            <li class="mcc-premises__item">
+
+              <span class="mcc-premises__check" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+
+              Base: XML NF-e e NFS-e importados
+
+            </li>
+
+            <li class="mcc-premises__item">
+
+              <span class="mcc-premises__check" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+
+              Dados cobertos: 96,8% do faturamento
+
+            </li>
+
+            <li class="mcc-premises__item">
+
+              <span class="mcc-premises__check" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+
+              Regras vigentes: LC 214/2025
+
+            </li>
+
+            <li class="mcc-premises__item">
+
+              <span class="mcc-premises__check" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+
+              Resultado sujeito à classificação fiscal
+
+            </li>
+
+            <li class="mcc-premises__item">
+
+              <span class="mcc-premises__check" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+
+              Ano de referência: 2033
+
+            </li>
+
+            <li class="mcc-premises__item">
+
+              <span class="mcc-premises__check" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+
+              Estimativa sujeita à validação contábil
+
+            </li>
+
+          </ul>
+
+        </div>
+
+      </section>
+
+
+
+      <footer class="mcc-footer">
+
+        <div class="mcc-footer__left">
+
+          <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+
+          <span>Documento gerado automaticamente pelo Reforma360</span>
+
+        </div>
+
+        <div class="mcc-footer__center">ID da simulação: SIM-2033-000184</div>
+
+        <div class="mcc-footer__right">
+
+          <span>Página 1 de 1</span>
+
+          <div class="mcc-footer__qr" aria-label="QR Code"></div>
+
+        </div>
+
+      </footer>
+
+    </article>
+
+  </div>
+
+
+
+  <script>
+
+    document.getElementById('btn-print')?.addEventListener('click', () => {
+
+      window.print();
+
+    });
+
+  </script>
+
+</body>
+
+</html>

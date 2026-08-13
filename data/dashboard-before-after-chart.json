@@ -1,0 +1,22 @@
+{
+  "title": "Antes x Depois",
+  "yAxisLabel": "R$ mi",
+  "yAxis": {
+    "min": 0,
+    "max": 3,
+    "ticks": [0, 1, 2, 3]
+  },
+  "bars": [
+    { "label": "PIS/COFINS", "value": 1.05, "color": "#2563eb" },
+    { "label": "ICMS", "value": 2.2, "color": "#2563eb" },
+    { "label": "ISS", "value": 0.65, "color": "#2563eb" },
+    { "label": "IPI", "value": 0.29, "color": "#2563eb" },
+    { "label": "CBS", "value": 1.42, "color": "#0891b2" },
+    { "label": "IBS", "value": 2.18, "color": "#0891b2" },
+    { "label": "IS", "value": 0.22, "color": "#0891b2" }
+  ],
+  "legend": [
+    { "label": "Atual", "color": "#2563eb" },
+    { "label": "Reforma", "color": "#0891b2" }
+  ]
+}

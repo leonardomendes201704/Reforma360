@@ -1,0 +1,219 @@
+/* Dashboard Insight Cards Component */
+.dashboard-insight-cards {
+  display: grid;
+  gap: 0.75rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dashboard-insight-card {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  min-width: 0;
+  padding: 1rem 1.125rem;
+  border: 1px solid var(--dic-border, #e2e8f0);
+  border-radius: 10px;
+  background: #ffffff;
+  box-sizing: border-box;
+}
+
+.dashboard-insight-card--checklist {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.875rem;
+}
+
+.dashboard-insight-card__icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dashboard-insight-card__icon--circle {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  background: var(--dic-icon-bg, #16a34a);
+  color: #ffffff;
+  font-size: 1.125rem;
+}
+
+.dashboard-insight-card__icon--square {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 10px;
+  background: var(--dic-icon-bg, #dbeafe);
+  color: var(--dic-icon-color, #2563eb);
+  font-size: 1.125rem;
+}
+
+.dashboard-insight-card__content {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.dashboard-insight-card__title {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--dic-title-color, #1e293b);
+  line-height: 1.3;
+}
+
+.dashboard-insight-card__text {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: #64748b;
+  line-height: 1.45;
+}
+
+.dashboard-insight-card__highlight {
+  font-weight: 700;
+  color: var(--dic-highlight-color, #16a34a);
+}
+
+.dashboard-insight-card__chevron-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.dashboard-insight-card__chevron-btn:hover {
+  background: #1d4ed8;
+}
+
+.dashboard-insight-card__chevron-btn:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.dashboard-insight-card__text-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4375rem 0.75rem;
+  border: 1px solid #2563eb;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #2563eb;
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.dashboard-insight-card__text-btn:hover {
+  background: #eff6ff;
+}
+
+.dashboard-insight-card__text-btn:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.dashboard-insight-card__checklist-header {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-width: 0;
+}
+
+.dashboard-insight-card__checklist {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.625rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  width: 100%;
+}
+
+.dashboard-insight-card__check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.dashboard-insight-card__check {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.125rem;
+  border-radius: 999px;
+  background: #16a34a;
+  color: #ffffff;
+  font-size: 0.5rem;
+}
+
+.dashboard-insight-card__check-text {
+  margin: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 0.6875rem;
+  font-weight: 400;
+  color: #475569;
+  line-height: 1.4;
+}
+
+.dashboard-insight-card--success {
+  --dic-border: #bbf7d0;
+  --dic-icon-bg: #16a34a;
+  --dic-title-color: #15803d;
+  --dic-highlight-color: #16a34a;
+}
+
+.dashboard-insight-card--info {
+  --dic-border: #bfdbfe;
+  --dic-icon-bg: #dbeafe;
+  --dic-icon-color: #2563eb;
+  --dic-title-color: #2563eb;
+}
+
+.dashboard-insight-card--neutral {
+  --dic-border: #e2e8f0;
+  --dic-icon-bg: #dbeafe;
+  --dic-icon-color: #2563eb;
+  --dic-title-color: #1e293b;
+}
+
+@media (max-width: 1100px) {
+  .dashboard-insight-card:not(.dashboard-insight-card--checklist) {
+    flex-wrap: wrap;
+  }
+
+  .dashboard-insight-card__chevron-btn {
+    margin-left: auto;
+  }
+
+  .dashboard-insight-card__checklist {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+}

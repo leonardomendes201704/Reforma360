@@ -1,0 +1,82 @@
+/* Opportunities List — overrides sobre operations-list */
+.opportunities-list-table {
+  min-width: 52rem;
+}
+
+.opportunities-list-table .operations-list-table__document {
+  max-width: 14rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.opportunities-list-priority,
+.opportunities-list-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1875rem 0.625rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  background: var(--badge-bg, #ecfdf5);
+  color: var(--badge-color, #16a34a);
+}
+
+.opportunities-list-priority--alta {
+  --badge-bg: #fef2f2;
+  --badge-color: #dc2626;
+}
+
+.opportunities-list-priority--media {
+  --badge-bg: #fff7ed;
+  --badge-color: #ea580c;
+}
+
+.opportunities-list-priority--baixa {
+  --badge-bg: #ecfdf5;
+  --badge-color: #16a34a;
+}
+
+.opportunities-list-status--pronta {
+  --badge-bg: #ecfdf5;
+  --badge-color: #16a34a;
+}
+
+.opportunities-list-status--em-analise {
+  --badge-bg: #ecfeff;
+  --badge-color: #0891b2;
+}
+
+.opportunities-list-status--atencao {
+  --badge-bg: #fff7ed;
+  --badge-color: #c2410c;
+}
+
+.opportunities-list-status--em-validacao {
+  --badge-bg: #fef9c3;
+  --badge-color: #ca8a04;
+}
+
+.opportunities-list-status--risco {
+  --badge-bg: #fef2f2;
+  --badge-color: #dc2626;
+}
+
+.operations-list-card__kanban-view {
+  display: none;
+  padding: 1rem 1.5rem 1.25rem;
+  border-top: 1px solid #e2e8f0;
+  color: #64748b;
+  font-size: 0.875rem;
+}
+
+.operations-list-card--kanban-view .operations-list-card__table-wrap,
+.operations-list-card--kanban-view .operations-list-card__footer {
+  display: none;
+}
+
+.operations-list-card--kanban-view .operations-list-card__kanban-view {
+  display: block;
+}

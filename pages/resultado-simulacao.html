@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Resultado da simulação - Reforma360</title>
+
+
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+
+
+  <link rel="stylesheet" href="../styles/page-layout.css">
+
+  <link rel="stylesheet" href="../styles/simulation-result-layout.css">
+
+  <link rel="stylesheet" href="../components/app-sidebar/app-sidebar.css">
+  <link rel="stylesheet" href="../components/app-topbar/app-topbar.css">
+
+  <link rel="stylesheet" href="../components/simulation-result-header/simulation-result-header.css">
+  <link rel="stylesheet" href="../components/simulation-result-filters/simulation-result-filters.css">
+  <link rel="stylesheet" href="../components/dashboard-kpi-cards/dashboard-kpi-cards.css">
+  <link rel="stylesheet" href="../components/simulation-result-executive-summary/simulation-result-executive-summary.css">
+  <link rel="stylesheet" href="../components/dashboard-before-after-chart/dashboard-before-after-chart.css">
+  <link rel="stylesheet" href="../components/dashboard-impact-composition-chart/dashboard-impact-composition-chart.css">
+  <link rel="stylesheet" href="../components/dashboard-identified-opportunities/dashboard-identified-opportunities.css">
+  <link rel="stylesheet" href="../components/simulation-result-risks/simulation-result-risks.css">
+  <link rel="stylesheet" href="../components/simulation-result-recommended-steps/simulation-result-recommended-steps.css">
+  <link rel="stylesheet" href="../components/simulation-result-operations-table/simulation-result-operations-table.css">
+  <link rel="stylesheet" href="../components/dashboard-insight-cards/dashboard-insight-cards.css">
+
+</head>
+
+<body>
+
+  <main class="page-layout page-layout--content-stack">
+
+    <div id="app-sidebar-root" class="page-layout__nav"></div>
+
+
+
+    <div class="page-layout__body">
+
+      <div id="app-topbar-root" class="page-section"></div>
+
+
+
+      <div class="page-content page-content--simulation-result">
+
+        <div class="page-content__full">
+
+          <div id="simulation-result-header-root"></div>
+
+          <div id="simulation-result-filters-root"></div>
+
+          <div id="simulation-result-kpi-root" class="page-section"></div>
+
+        </div>
+
+
+
+        <div class="simulation-result-body page-section">
+
+          <div class="simulation-result-body__row-top">
+            <div id="simulation-result-executive-summary-root" class="simulation-result-body__cell simulation-result-body__cell--executive"></div>
+            <div id="simulation-result-before-after-chart-root" class="simulation-result-body__cell simulation-result-body__cell--chart-before"></div>
+            <div id="simulation-result-impact-composition-chart-root" class="simulation-result-body__cell simulation-result-body__cell--chart-impact"></div>
+            <div id="simulation-result-opportunities-root" class="simulation-result-body__cell simulation-result-body__cell--opportunities"></div>
+          </div>
+
+          <div class="simulation-result-body__row-detail">
+            <div id="simulation-result-operations-table-root" class="simulation-result-body__cell simulation-result-body__cell--table"></div>
+
+            <div class="simulation-result-body__detail-aside">
+              <div id="simulation-result-risks-root" class="simulation-result-body__detail-aside-item"></div>
+              <div id="simulation-result-recommended-steps-root" class="simulation-result-body__detail-aside-item"></div>
+            </div>
+          </div>
+
+          <div id="simulation-result-insight-cards-root" class="simulation-result-body__cell simulation-result-body__cell--insights"></div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+
+
+  <script src="../components/app-sidebar/app-sidebar.js"></script>
+  <script src="../components/app-topbar/app-topbar.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+
+  <script src="../components/simulation-result-header/simulation-result-header.js"></script>
+  <script src="../components/simulation-result-filters/simulation-result-filters.js"></script>
+  <script src="../components/dashboard-kpi-cards/dashboard-kpi-cards.js"></script>
+  <script src="../components/simulation-result-executive-summary/simulation-result-executive-summary.js"></script>
+  <script src="../components/dashboard-before-after-chart/dashboard-before-after-chart.js"></script>
+  <script src="../components/dashboard-impact-composition-chart/dashboard-impact-composition-chart.js"></script>
+  <script src="../components/dashboard-identified-opportunities/dashboard-identified-opportunities.js"></script>
+  <script src="../components/simulation-result-risks/simulation-result-risks.js"></script>
+  <script src="../components/simulation-result-recommended-steps/simulation-result-recommended-steps.js"></script>
+  <script src="../components/simulation-result-operations-table/simulation-result-operations-table.js"></script>
+  <script src="../components/dashboard-insight-cards/dashboard-insight-cards.js"></script>
+
+  <script src="../scripts/app-shell.js"></script>
+
+  <script>
+
+    createAppSidebar('nova-simulacao');
+
+    createAppTopbar();
+
+
+
+    const SIMULATION_RESULT_KPI_ITEMS = [
+      {
+        id: 'economia-estimada',
+        label: 'Economia estimada anual',
+        value: 'R$ 364.280',
+        icon: 'fa-solid fa-arrow-trend-down',
+        color: '#16a34a',
+        borderColor: '#bbf7d0',
+        badge: { text: '8,7%', icon: 'fa-solid fa-arrow-down' },
+      },
+      {
+        id: 'carga-atual',
+        label: 'Carga atual',
+        value: 'R$ 4,19 mi',
+        icon: 'fa-solid fa-chart-pie',
+        color: '#2563eb',
+        borderColor: '#bfdbfe',
+      },
+      {
+        id: 'carga-projetada',
+        label: 'Carga projetada',
+        value: 'R$ 3,82 mi',
+        icon: 'fa-solid fa-chart-column',
+        color: '#0891b2',
+        borderColor: '#a5f3fc',
+      },
+      {
+        id: 'creditos-aproveitaveis',
+        label: 'Créditos aproveitáveis',
+        value: 'R$ 512 mil',
+        icon: 'fa-solid fa-wallet',
+        color: '#0f766e',
+        borderColor: '#99f6e4',
+      },
+      {
+        id: 'confianca-simulacao',
+        label: 'Confiança da simulação',
+        value: '94%',
+        icon: 'fa-solid fa-shield-check',
+        color: '#7c3aed',
+        borderColor: '#ddd6fe',
+      },
+    ];
+
+
+
+    const SIMULATION_RESULT_INSIGHT_ITEMS = [
+      {
+        id: 'economia-projetada',
+        type: 'highlight',
+        variant: 'success',
+        title: 'Economia projetada',
+        icon: 'fa-solid fa-sack-dollar',
+        highlight: 'R$ 364.280',
+        text: ' por ano a partir de 2033.',
+      },
+      {
+        id: 'memoria-calculo',
+        type: 'action',
+        variant: 'info',
+        title: 'Memória de cálculo disponível',
+        icon: 'fa-solid fa-calculator',
+        text: 'Consulte todos os cálculos, premissas, alíquotas e classificações que embasam esta simulação.',
+        action: { id: 'abrir-memoria-calculo' },
+        actionButtonLabel: 'Acessar memória',
+      },
+      {
+        id: 'premissas-simulacao',
+        type: 'checklist',
+        variant: 'neutral',
+        title: 'Premissas da simulação',
+        icon: 'fa-regular fa-clipboard',
+        items: [
+          { id: 'base', text: 'Base: XML NF-e e NFS-e importados' },
+          { id: 'dados', text: 'Dados cobertos: 96,8% do faturamento' },
+          { id: 'regras', text: 'Regras vigentes: LC 214/2025' },
+          { id: 'resultado', text: 'Resultado sujeito à classificação fiscal' },
+        ],
+      },
+    ];
+
+
+
+    new SimulationResultHeader({
+      container: document.getElementById('simulation-result-header-root'),
+      onAction: (actionId) => {
+        if (actionId === 'nova-analise') {
+          window.location.href = 'nova-simulacao.html';
+          return;
+        }
+
+        if (actionId === 'memoria-calculo') {
+          window.location.href = 'memoria-calculo.html';
+        }
+      },
+    });
+
+
+
+    new SimulationResultFilters({
+      container: document.getElementById('simulation-result-filters-root'),
+    });
+
+
+
+    new DashboardKpiCards({
+      container: document.getElementById('simulation-result-kpi-root'),
+      ariaLabel: 'Indicadores do resultado da simulação',
+      items: SIMULATION_RESULT_KPI_ITEMS,
+    });
+
+
+
+    new SimulationResultExecutiveSummary({
+      container: document.getElementById('simulation-result-executive-summary-root'),
+    });
+
+
+
+    new DashboardBeforeAfterChart({
+      container: document.getElementById('simulation-result-before-after-chart-root'),
+      dataUrl: '../data/dashboard-before-after-chart.json',
+    });
+
+
+
+    new DashboardImpactCompositionChart({
+      container: document.getElementById('simulation-result-impact-composition-chart-root'),
+      dataUrl: '../data/dashboard-impact-composition-chart.json',
+    });
+
+
+
+    new DashboardIdentifiedOpportunities({
+      container: document.getElementById('simulation-result-opportunities-root'),
+    });
+
+
+
+    new SimulationResultRisks({
+      container: document.getElementById('simulation-result-risks-root'),
+    });
+
+
+
+    new SimulationResultRecommendedSteps({
+      container: document.getElementById('simulation-result-recommended-steps-root'),
+    });
+
+
+
+    new SimulationResultOperationsTable({
+      container: document.getElementById('simulation-result-operations-table-root'),
+      dataUrl: '../data/simulation-result-operations-table.json',
+    });
+
+
+
+    new DashboardInsightCards({
+      container: document.getElementById('simulation-result-insight-cards-root'),
+      ariaLabel: 'Informações complementares do resultado',
+      items: SIMULATION_RESULT_INSIGHT_ITEMS,
+      onAction: (actionId) => {
+        if (actionId === 'abrir-memoria-calculo') {
+          window.location.href = 'memoria-calculo.html';
+        }
+      },
+    });
+
+  </script>
+
+</body>
+
+</html>

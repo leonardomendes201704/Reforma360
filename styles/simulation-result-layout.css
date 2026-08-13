@@ -1,0 +1,120 @@
+/* Simulation Result layout */
+.simulation-result-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.simulation-result-body__cell {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Linha 1 — 4 componentes com mesma altura */
+.simulation-result-body__row-top {
+  display: grid;
+  grid-template-columns: minmax(0, 20fr) minmax(0, 24fr) minmax(0, 24fr) minmax(0, 32fr);
+  gap: 0.75rem;
+  align-items: stretch;
+  width: 100%;
+}
+
+.simulation-result-body__row-top .simulation-result-body__cell {
+  min-height: 100%;
+}
+
+.simulation-result-body__row-top .simulation-result-body__cell > section {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.simulation-result-body__row-top .simulation-result-executive-summary,
+.simulation-result-body__row-top .dashboard-before-after-chart,
+.simulation-result-body__row-top .dashboard-impact-composition-chart,
+.simulation-result-body__row-top .dashboard-identified-opportunities {
+  flex: 1 1 auto;
+  height: 100%;
+}
+
+/* Linha 2 — tabela 3/4 + aside 1/4 (riscos + próximos passos) */
+.simulation-result-body__row-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: stretch;
+  width: 100%;
+}
+
+.simulation-result-body__cell--table {
+  min-height: 100%;
+}
+
+.simulation-result-body__cell--table > section {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.simulation-result-body__row-detail .simulation-result-operations-table-card {
+  flex: 1 1 auto;
+  height: 100%;
+}
+
+.simulation-result-body__detail-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+  min-height: 100%;
+}
+
+.simulation-result-body__detail-aside-item {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.simulation-result-body__detail-aside-item > section {
+  flex: 0 0 auto;
+  height: auto;
+}
+
+/* Linha 3 — insight cards */
+.simulation-result-body__cell--insights .dashboard-insight-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+}
+
+@media (max-width: 1200px) {
+  .simulation-result-body__row-top {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .simulation-result-body__row-detail {
+    grid-template-columns: 1fr;
+  }
+
+  .simulation-result-body__cell--table > section,
+  .simulation-result-body__row-detail .simulation-result-operations-table-card {
+    flex: 0 0 auto;
+    height: auto;
+  }
+
+  .simulation-result-body__cell--insights .dashboard-insight-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .simulation-result-body__row-top {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Dashboard - Reforma360</title>
+
+
+
+  <!-- Font Awesome -->
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+
+
+  <!-- Google Fonts -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+
+
+  <link rel="stylesheet" href="../styles/page-layout.css">
+
+  <link rel="stylesheet" href="../styles/dashboard-layout.css">
+
+  <link rel="stylesheet" href="../components/app-sidebar/app-sidebar.css">
+  <link rel="stylesheet" href="../components/app-topbar/app-topbar.css">
+
+  <link rel="stylesheet" href="../components/dashboard-context-filters/dashboard-context-filters.css">
+
+  <link rel="stylesheet" href="../components/dashboard-kpi-cards/dashboard-kpi-cards.css">
+
+  <link rel="stylesheet" href="../components/dashboard-before-after-chart/dashboard-before-after-chart.css">
+  <link rel="stylesheet" href="../components/dashboard-impact-composition-chart/dashboard-impact-composition-chart.css">
+  <link rel="stylesheet" href="../components/dashboard-identified-opportunities/dashboard-identified-opportunities.css">
+  <link rel="stylesheet" href="../components/dashboard-savings-breakdown-table/dashboard-savings-breakdown-table.css">
+  <link rel="stylesheet" href="../components/dashboard-calculation-memory-card/dashboard-calculation-memory-card.css">
+  <link rel="stylesheet" href="../components/dashboard-insight-cards/dashboard-insight-cards.css">
+
+</head>
+
+<body>
+
+  <main class="page-layout page-layout--content-stack">
+
+    <div id="app-sidebar-root" class="page-layout__nav"></div>
+
+
+
+    <div class="page-layout__body">
+
+      <div id="app-topbar-root" class="page-section"></div>
+
+
+
+    <div class="page-content page-content--dashboard">
+
+      <div class="page-content__full">
+
+        <header class="page-view-header page-section">
+
+          <h1 class="page-view-header__title">Dashboard</h1>
+
+          <p class="page-view-header__subtitle">
+
+            Visão consolidada do impacto da Reforma Tributária no seu negócio.
+
+          </p>
+
+        </header>
+
+
+
+        <div id="dashboard-context-filters-root" class="page-section"></div>
+
+        <div id="dashboard-kpi-root" class="page-section"></div>
+
+      </div>
+
+
+
+      <div class="dashboard-body page-section">
+
+        <div id="dashboard-before-after-chart-root" class="dashboard-body__cell dashboard-body__cell--chart-before"></div>
+        <div id="dashboard-impact-composition-chart-root" class="dashboard-body__cell dashboard-body__cell--chart-impact"></div>
+        <div class="dashboard-body__sidebar">
+          <div id="dashboard-identified-opportunities-root" class="dashboard-body__sidebar-item"></div>
+          <div id="dashboard-calculation-memory-card-root" class="dashboard-body__sidebar-item"></div>
+        </div>
+        <div id="dashboard-savings-breakdown-table-root" class="dashboard-body__cell dashboard-body__cell--table"></div>
+        <div id="dashboard-insight-cards-root" class="dashboard-body__cell dashboard-body__cell--insights"></div>
+
+      </div>
+
+    </div>
+
+    </div>
+
+  </main>
+
+
+
+  <script src="../components/app-sidebar/app-sidebar.js"></script>
+  <script src="../components/app-topbar/app-topbar.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+
+  <script src="../components/dashboard-context-filters/dashboard-context-filters.js"></script>
+
+  <script src="../components/dashboard-kpi-cards/dashboard-kpi-cards.js"></script>
+
+  <script src="../components/dashboard-before-after-chart/dashboard-before-after-chart.js"></script>
+  <script src="../components/dashboard-impact-composition-chart/dashboard-impact-composition-chart.js"></script>
+  <script src="../components/dashboard-identified-opportunities/dashboard-identified-opportunities.js"></script>
+  <script src="../components/dashboard-savings-breakdown-table/dashboard-savings-breakdown-table.js"></script>
+  <script src="../components/dashboard-calculation-memory-card/dashboard-calculation-memory-card.js"></script>
+  <script src="../components/dashboard-insight-cards/dashboard-insight-cards.js"></script>
+
+  <script src="../scripts/app-shell.js"></script>
+
+  <script>
+
+    createAppSidebar('dashboard');
+
+    createAppTopbar();
+
+
+
+    const dashboardContextFilters = new DashboardContextFilters({
+
+      container: document.getElementById('dashboard-context-filters-root'),
+
+    });
+
+
+
+    const dashboardKpiCards = new DashboardKpiCards({
+
+      container: document.getElementById('dashboard-kpi-root'),
+
+    });
+
+
+
+    const dashboardBeforeAfterChart = new DashboardBeforeAfterChart({
+
+      container: document.getElementById('dashboard-before-after-chart-root'),
+
+      dataUrl: '../data/dashboard-before-after-chart.json',
+
+    });
+
+    const dashboardImpactCompositionChart = new DashboardImpactCompositionChart({
+
+      container: document.getElementById('dashboard-impact-composition-chart-root'),
+
+      dataUrl: '../data/dashboard-impact-composition-chart.json',
+
+    });
+
+    const dashboardIdentifiedOpportunities = new DashboardIdentifiedOpportunities({
+
+      container: document.getElementById('dashboard-identified-opportunities-root'),
+
+    });
+
+    const dashboardSavingsBreakdownTable = new DashboardSavingsBreakdownTable({
+
+      container: document.getElementById('dashboard-savings-breakdown-table-root'),
+
+      dataUrl: '../data/dashboard-savings-breakdown-table.json',
+
+    });
+
+    const dashboardCalculationMemoryCard = new DashboardCalculationMemoryCard({
+
+      container: document.getElementById('dashboard-calculation-memory-card-root'),
+
+    });
+
+    const dashboardInsightCards = new DashboardInsightCards({
+
+      container: document.getElementById('dashboard-insight-cards-root'),
+
+      ariaLabel: 'Informações complementares do dashboard',
+
+    });
+
+  </script>
+
+</body>
+
+</html>
+
+

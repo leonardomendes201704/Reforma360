@@ -1,0 +1,45 @@
+{
+  "title": "De onde vem sua economia?",
+  "columns": [
+    { "key": "operation", "label": "Operação" },
+    { "key": "current", "label": "Atual" },
+    { "key": "reform", "label": "Reforma" },
+    { "key": "impact", "label": "Impacto" },
+    { "key": "detail", "label": "Detalhe" }
+  ],
+  "rows": [
+    {
+      "id": "produto-a",
+      "operation": "Produto A",
+      "current": "R$ 31.200",
+      "reform": "R$ 25.800",
+      "impact": "- R$ 5.400",
+      "impactType": "savings"
+    },
+    {
+      "id": "produto-b",
+      "operation": "Produto B",
+      "current": "R$ 18.900",
+      "reform": "R$ 21.100",
+      "impact": "+ R$ 2.200",
+      "impactType": "increase"
+    },
+    {
+      "id": "servico-c",
+      "operation": "Serviço C",
+      "current": "R$ 9.200",
+      "reform": "R$ 7.100",
+      "impact": "- R$ 2.100",
+      "impactType": "savings"
+    },
+    {
+      "id": "produto-d",
+      "operation": "Produto D",
+      "current": "R$ 42.000",
+      "reform": "R$ 39.300",
+      "impact": "- R$ 2.700",
+      "impactType": "savings"
+    }
+  ],
+  "actionLabel": "Ver análise"
+}

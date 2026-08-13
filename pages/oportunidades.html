@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oportunidades - Reforma360</title>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../styles/page-layout.css">
+  <link rel="stylesheet" href="../components/app-sidebar/app-sidebar.css">
+  <link rel="stylesheet" href="../components/app-topbar/app-topbar.css">
+  <link rel="stylesheet" href="../components/operations-toolbar/operations-toolbar.css">
+  <link rel="stylesheet" href="../components/operations-kpi-cards/operations-kpi-cards.css">
+  <link rel="stylesheet" href="../components/operations-distribution/operations-distribution.css">
+  <link rel="stylesheet" href="../components/operations-list/operations-list.css">
+  <link rel="stylesheet" href="../components/opportunities-list/opportunities-list.css">
+  <link rel="stylesheet" href="../components/operations-insight-banners/operations-insight-banners.css">
+  <link rel="stylesheet" href="../components/operations-base-summary/operations-base-summary.css">
+  <link rel="stylesheet" href="../components/operations-classification-pending/operations-classification-pending.css">
+  <link rel="stylesheet" href="../components/operations-next-actions/operations-next-actions.css">
+</head>
+<body>
+  <main class="page-layout page-layout--content-stack">
+    <div id="app-sidebar-root" class="page-layout__nav"></div>
+
+    <div class="page-layout__body">
+      <div id="app-topbar-root" class="page-section"></div>
+
+      <div class="page-content">
+      <div class="page-content__full">
+        <header class="page-view-header page-section">
+          <h1 class="page-view-header__title">Oportunidades</h1>
+          <p class="page-view-header__subtitle">
+            Identifique ganhos potenciais, priorize ações e acompanhe o impacto estimado da Reforma Tributária no seu negócio.
+          </p>
+        </header>
+
+        <div id="opportunities-toolbar-root" class="page-section"></div>
+      </div>
+
+      <div class="page-content__columns">
+        <div class="page-main">
+          <div id="opportunities-kpi-root" class="page-section"></div>
+          <div id="opportunities-distribution-root" class="page-section"></div>
+          <div id="opportunities-list-root" class="page-section"></div>
+          <div id="opportunities-insight-banners-root" class="page-section"></div>
+        </div>
+        <aside class="page-sidebar" aria-label="Painel lateral de oportunidades">
+          <div id="opportunities-summary-root"></div>
+          <div id="opportunities-top-gains-root"></div>
+          <div id="opportunities-next-actions-root"></div>
+        </aside>
+      </div>
+    </div>
+    </div>
+  </main>
+
+  <script src="../components/app-sidebar/app-sidebar.js"></script>
+  <script src="../components/app-topbar/app-topbar.js"></script>
+  <script src="../components/operations-toolbar/operations-toolbar.js"></script>
+  <script src="../components/operations-kpi-cards/operations-kpi-cards.js"></script>
+  <script src="../components/operations-distribution/operations-distribution.js"></script>
+  <script src="../components/opportunities-list/opportunities-list.js"></script>
+  <script src="../components/operations-insight-banners/operations-insight-banners.js"></script>
+  <script src="../components/operations-base-summary/operations-base-summary.js"></script>
+  <script src="../components/operations-classification-pending/operations-classification-pending.js"></script>
+  <script src="../components/operations-next-actions/operations-next-actions.js"></script>
+  <script src="../scripts/app-shell.js"></script>
+  <script>
+    createAppSidebar('oportunidades');
+    createAppTopbar();
+
+    const opportunitiesToolbar = new OperationsToolbar({
+      container: document.getElementById('opportunities-toolbar-root'),
+      searchPlaceholder: 'Buscar por operação, categoria, fornecedor ou oportunidade',
+      filters: [
+        {
+          id: 'tipo',
+          label: 'Tipo',
+          value: 'todos',
+          options: [
+            { value: 'todos', label: 'Todos' },
+            { value: 'credito', label: 'Crédito' },
+            { value: 'economia', label: 'Economia tributária' },
+            { value: 'reclassificacao', label: 'Reclassificação' },
+          ],
+        },
+        {
+          id: 'impacto',
+          label: 'Impacto',
+          value: 'todos',
+          options: [
+            { value: 'todos', label: 'Todos' },
+            { value: 'alto', label: 'Alto' },
+            { value: 'medio', label: 'Médio' },
+            { value: 'baixo', label: 'Baixo' },
+          ],
+        },
+        {
+          id: 'origem',
+          label: 'Origem',
+          value: 'todas',
+          options: [
+            { value: 'todas', label: 'Todas' },
+            { value: 'operacoes', label: 'Operações' },
+            { value: 'creditos', label: 'Créditos' },
+            { value: 'simulacao', label: 'Simulação' },
+          ],
+        },
+        {
+          id: 'status',
+          label: 'Status',
+          value: 'todos',
+          options: [
+            { value: 'todos', label: 'Todos' },
+            { value: 'identificada', label: 'Identificada' },
+            { value: 'priorizada', label: 'Priorizada' },
+            { value: 'em-analise', label: 'Em análise' },
+            { value: 'concluida', label: 'Concluída' },
+          ],
+        },
+      ],
+      actions: [
+        {
+          id: 'export-list',
+          label: 'Exportar lista',
+          variant: 'outline',
+          icon: 'fa-solid fa-file-arrow-up',
+        },
+        {
+          id: 'prioritize-actions',
+          label: 'Priorizar ações',
+          variant: 'primary',
+        },
+      ],
+      onSearchChange: (value) => {
+        console.log('Busca:', value);
+      },
+      onFilterChange: (filterId, value) => {
+        console.log('Filtro alterado:', filterId, value);
+      },
+      onAction: (actionId) => {
+        console.log('Ação:', actionId);
+      },
+    });
+
+    const opportunitiesKpiCards = new OperationsKpiCards({
+      container: document.getElementById('opportunities-kpi-root'),
+      ariaLabel: 'Indicadores de oportunidades',
+      items: [
+        {
+          id: 'identificadas',
+          label: 'Oportunidades identificadas',
+          value: '37',
+          subtitle: 'itens mapeados',
+          icon: 'fa-solid fa-bullseye',
+          iconBg: '#ecfdf5',
+          valueColor: '#0891b2',
+        },
+        {
+          id: 'impacto-anual',
+          label: 'Impacto potencial anual',
+          value: 'R$ 364 mil',
+          subtitle: 'cenário 2033',
+          icon: 'fa-solid fa-chart-line',
+          iconBg: '#ecfdf5',
+          valueColor: '#16a34a',
+        },
+        {
+          id: 'priorizadas',
+          label: 'Oportunidades priorizadas',
+          value: '12',
+          subtitle: 'alto impacto',
+          icon: 'fa-solid fa-clipboard-list',
+          iconBg: '#eff6ff',
+          valueColor: '#2563eb',
+        },
+        {
+          id: 'pendentes-validacao',
+          label: 'Pendentes de validação',
+          value: '25',
+          subtitle: 'dependem de validação',
+          icon: 'fa-solid fa-triangle-exclamation',
+          iconBg: '#fff7ed',
+          valueColor: '#ea580c',
+        },
+      ],
+    });
+
+    const opportunitiesDistribution = new OperationsDistribution({
+      container: document.getElementById('opportunities-distribution-root'),
+      title: 'Distribuição por categoria',
+      items: [
+        { id: 'creditos', label: 'Créditos não aproveitados', value: 'R$ 184 mil', valueColor: '#0891b2' },
+        { id: 'fornecedores', label: 'Mix de fornecedores', value: 'R$ 97,5 mil', valueColor: '#0891b2' },
+        { id: 'classificacao', label: 'Classificação fiscal', value: 'R$ 63,8 mil', valueColor: '#0891b2' },
+        { id: 'precificacao', label: 'Precificação / repasse', value: 'R$ 18,7 mil', valueColor: '#0891b2' },
+      ],
+    });
+
+    const opportunitiesList = new OpportunitiesList({
+      container: document.getElementById('opportunities-list-root'),
+      onViewModeChange: (mode) => {
+        console.log('Modo de visualização:', mode);
+      },
+      onPageChange: (page) => {
+        console.log('Página:', page);
+      },
+      onRowAction: (rowId) => {
+        console.log('Ver detalhes:', rowId);
+      },
+      onSelectionChange: (selectedIds) => {
+        console.log('Selecionados:', selectedIds);
+      },
+    });
+
+    const opportunitiesInsightBanners = new OperationsInsightBanners({
+      container: document.getElementById('opportunities-insight-banners-root'),
+      ariaLabel: 'Informações de oportunidades',
+      items: [
+        {
+          id: 'ganho-potencial',
+          variant: 'success',
+          title: 'Ganho potencial identificado',
+          text: 'R$ 364.280 por ano em oportunidades mapeadas para 2033.',
+          icon: 'fa-solid fa-check',
+          iconStyle: 'circle',
+        },
+        {
+          id: 'plano-acao',
+          variant: 'info',
+          title: 'Plano de ação e rastreabilidade',
+          text: 'Cada oportunidade possui origem, justificativa e impacto consultável.',
+          icon: 'fa-regular fa-file-lines',
+          iconStyle: 'square',
+          action: {
+            id: 'ver-historico',
+            label: 'Ver histórico',
+          },
+        },
+      ],
+      onAction: (actionId) => {
+        console.log('Ação do banner:', actionId);
+      },
+    });
+
+    const opportunitiesSummary = new OperationsBaseSummary({
+      container: document.getElementById('opportunities-summary-root'),
+      title: 'Resumo das oportunidades',
+      headerIcon: 'fa-regular fa-file-lines',
+      items: [
+        {
+          id: 'empresa',
+          label: 'Empresa:',
+          value: 'Empresa Exemplo Ltda',
+          icon: 'fa-regular fa-building',
+        },
+        {
+          id: 'periodo',
+          label: 'Período:',
+          value: 'Últimos 12 meses',
+          icon: 'fa-regular fa-clock',
+        },
+        {
+          id: 'cobertura',
+          label: 'Cobertura:',
+          value: '96,8% do faturamento',
+          icon: 'fa-solid fa-shield-check',
+        },
+        {
+          id: 'oportunidades-ativas',
+          label: 'Oportunidades ativas:',
+          value: '37',
+          icon: 'fa-solid fa-circle-check',
+        },
+        {
+          id: 'potencial-estimado',
+          label: 'Potencial estimado:',
+          value: 'R$ 364 mil',
+          icon: 'fa-solid fa-stopwatch',
+        },
+      ],
+    });
+
+    const opportunitiesTopGains = new OperationsClassificationPending({
+      container: document.getElementById('opportunities-top-gains-root'),
+      title: 'Maiores ganhos',
+      headerIcon: 'fa-solid fa-chart-line',
+      colors: {
+        headerIcon: '#16a34a',
+        value: '#16a34a',
+      },
+      items: [
+        { id: 'credito', label: 'Maior aproveitamento de crédito', value: 'R$ 184.200/ano' },
+        { id: 'categoria', label: 'Redução em categoria estratégica', value: 'R$ 97.500/ano' },
+        { id: 'fornecedores', label: 'Revisão de fornecedores', value: 'R$ 63.800/ano' },
+        { id: 'repasse', label: 'Repasse de preço otimizado', value: 'R$ 18.700/ano' },
+      ],
+      action: {
+        id: 'ver-ranking',
+        label: 'Ver ranking completo',
+      },
+      onAction: (actionId) => {
+        console.log('Ação maiores ganhos:', actionId);
+      },
+    });
+
+    const opportunitiesNextActions = new OperationsNextActions({
+      container: document.getElementById('opportunities-next-actions-root'),
+      headerIcon: 'fa-regular fa-clipboard',
+      items: [
+        { id: 'validar-impacto', text: 'Validar oportunidades de maior impacto' },
+        { id: 'alinhar-revisao', text: 'Alinhar revisão com fiscal e compras' },
+        { id: 'executar-simulacao', text: 'Executar nova simulação após ajustes' },
+        { id: 'gerar-relatorio', text: 'Gerar relatório executivo' },
+      ],
+    });
+  </script>
+</body>
+</html>

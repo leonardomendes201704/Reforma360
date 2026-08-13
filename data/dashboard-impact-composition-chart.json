@@ -1,0 +1,47 @@
+{
+  "title": "Composição do impacto",
+  "yAxisLabel": "R$ mi",
+  "yAxis": {
+    "min": 0,
+    "max": 6,
+    "ticks": [0, 1, 2, 3, 4, 5, 6]
+  },
+  "steps": [
+    {
+      "label": "Carga atual",
+      "type": "total",
+      "value": 4.19,
+      "color": "#2563eb"
+    },
+    {
+      "label": "Novos créditos",
+      "type": "increase",
+      "value": 0.51,
+      "color": "#0891b2"
+    },
+    {
+      "label": "Redução produto A",
+      "type": "decrease",
+      "value": -0.8,
+      "color": "#dc2626"
+    },
+    {
+      "label": "Impacto produto B",
+      "type": "decrease",
+      "value": -0.28,
+      "color": "#dc2626"
+    },
+    {
+      "label": "Fornecedor C",
+      "type": "decrease",
+      "value": -0.1,
+      "color": "#dc2626"
+    },
+    {
+      "label": "Carga final",
+      "type": "total",
+      "value": 3.82,
+      "color": "#0891b2"
+    }
+  ]
+}

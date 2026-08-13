@@ -1,0 +1,37 @@
+{
+  "title": "Comparação de cenários",
+  "yAxisLabel": "R$ milhões",
+  "yAxis": {
+    "min": 0,
+    "max": 4,
+    "ticks": [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4]
+  },
+  "categories": [
+    {
+      "label": "Conservador",
+      "subLabel": "R$ 248 mil/ano"
+    },
+    {
+      "label": "Base",
+      "subLabel": "R$ 364 mil/ano"
+    },
+    {
+      "label": "Otimista",
+      "subLabel": "R$ 512 mil/ano"
+    }
+  ],
+  "datasets": [
+    {
+      "id": "economia-anual",
+      "label": "Economia anual",
+      "color": "#2563eb",
+      "values": [0.25, 0.36, 0.51]
+    },
+    {
+      "id": "economia-acumulada",
+      "label": "Economia acumulada",
+      "color": "#16a34a",
+      "values": [1.74, 2.48, 3.58]
+    }
+  ]
+}

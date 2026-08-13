@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Operações - Reforma360</title>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../styles/page-layout.css">
+  <link rel="stylesheet" href="../components/app-sidebar/app-sidebar.css">
+  <link rel="stylesheet" href="../components/app-topbar/app-topbar.css">
+  <link rel="stylesheet" href="../components/operations-toolbar/operations-toolbar.css">
+  <link rel="stylesheet" href="../components/operations-kpi-cards/operations-kpi-cards.css">
+  <link rel="stylesheet" href="../components/operations-distribution/operations-distribution.css">
+  <link rel="stylesheet" href="../components/operations-list/operations-list.css">
+  <link rel="stylesheet" href="../components/operations-insight-banners/operations-insight-banners.css">
+  <link rel="stylesheet" href="../components/operations-base-summary/operations-base-summary.css">
+  <link rel="stylesheet" href="../components/operations-classification-pending/operations-classification-pending.css">
+  <link rel="stylesheet" href="../components/operations-next-actions/operations-next-actions.css">
+</head>
+<body>
+  <main class="page-layout page-layout--content-stack">
+    <div id="app-sidebar-root" class="page-layout__nav"></div>
+
+    <div class="page-layout__body">
+      <div id="app-topbar-root" class="page-section"></div>
+
+      <div class="page-content">
+      <div class="page-content__full">
+        <header class="page-view-header page-section">
+          <h1 class="page-view-header__title">Operações</h1>
+          <p class="page-view-header__subtitle">
+            Acompanhe os documentos importados, classifique operações e valida dados utilizados na simulação
+          </p>
+        </header>
+
+        <div id="operations-toolbar-root" class="page-section"></div>
+      </div>
+
+      <div class="page-content__columns">
+        <div class="page-main">
+          <div id="operations-kpi-root" class="page-section"></div>
+          <div id="operations-distribution-root" class="page-section"></div>
+          <div id="operations-list-root" class="page-section"></div>
+          <div id="operations-insight-banners-root" class="page-section"></div>
+        </div>
+        <aside class="page-sidebar" aria-label="Painel lateral de operações">
+          <div id="operations-base-summary-root"></div>
+          <div id="operations-pending-root"></div>
+          <div id="operations-next-actions-root"></div>
+        </aside>
+      </div>
+    </div>
+    </div>
+  </main>
+
+  <script src="../components/app-sidebar/app-sidebar.js"></script>
+  <script src="../components/app-topbar/app-topbar.js"></script>
+  <script src="../components/operations-toolbar/operations-toolbar.js"></script>
+  <script src="../components/operations-kpi-cards/operations-kpi-cards.js"></script>
+  <script src="../components/operations-distribution/operations-distribution.js"></script>
+  <script src="../components/operations-list/operations-list.js"></script>
+  <script src="../components/operations-insight-banners/operations-insight-banners.js"></script>
+  <script src="../components/operations-base-summary/operations-base-summary.js"></script>
+  <script src="../components/operations-classification-pending/operations-classification-pending.js"></script>
+  <script src="../components/operations-next-actions/operations-next-actions.js"></script>
+  <script src="../scripts/app-shell.js"></script>
+  <script>
+    createAppSidebar('operacoes');
+    createAppTopbar();
+
+    const operationsToolbar = new OperationsToolbar({
+      container: document.getElementById('operations-toolbar-root'),
+      onSearchChange: (value) => {
+        console.log('Busca:', value);
+      },
+      onFilterChange: (filterId, value) => {
+        console.log('Filtro alterado:', filterId, value);
+      },
+      onAction: (actionId) => {
+        console.log('Ação:', actionId);
+      },
+    });
+
+    const operationsKpiCards = new OperationsKpiCards({
+      container: document.getElementById('operations-kpi-root'),
+    });
+
+    const operationsDistribution = new OperationsDistribution({
+      container: document.getElementById('operations-distribution-root'),
+    });
+
+    const operationsList = new OperationsList({
+      container: document.getElementById('operations-list-root'),
+      onViewModeChange: (mode) => {
+        console.log('Modo de visualização:', mode);
+      },
+      onPageChange: (page) => {
+        console.log('Página:', page);
+      },
+      onRowAction: (rowId) => {
+        console.log('Ver detalhes:', rowId);
+      },
+      onSelectionChange: (selectedIds) => {
+        console.log('Selecionados:', selectedIds);
+      },
+    });
+
+    const operationsInsightBanners = new OperationsInsightBanners({
+      container: document.getElementById('operations-insight-banners-root'),
+      onAction: (actionId) => {
+        console.log('Ação do banner:', actionId);
+      },
+    });
+
+    const operationsBaseSummary = new OperationsBaseSummary({
+      container: document.getElementById('operations-base-summary-root'),
+    });
+
+    const operationsClassificationPending = new OperationsClassificationPending({
+      container: document.getElementById('operations-pending-root'),
+      onAction: (actionId) => {
+        console.log('Ação pendências:', actionId);
+      },
+    });
+
+    const operationsNextActions = new OperationsNextActions({
+      container: document.getElementById('operations-next-actions-root'),
+    });
+  </script>
+</body>
+</html>
