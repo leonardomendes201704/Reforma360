@@ -1,0 +1,24 @@
+# Reforma360
+
+> Plataforma web para simular o impacto da Reforma Tributária brasileira (CBS, IBS, IS), comparar cenários fiscais, identificar créditos e gerar memória de cálculo.
+
+## Páginas principais
+
+- / — Landing e visão geral do produto
+- /pages/dashboard.html — Dashboard consolidado de impacto tributário
+- /pages/nova-simulacao.html — Configuração de nova simulação
+- /pages/resultado-simulacao.html — Resultado comparativo da simulação
+- /pages/memoria-calculo.html — Memória de cálculo técnica (impressão)
+- /pages/operacoes.html — Operações e classificação fiscal
+- /pages/creditos.html — Créditos CBS e IBS
+- /pages/oportunidades.html — Oportunidades fiscais
+- /pages/projecoes.html — Projeções plurianuais 2027–2033
+- /pages/relatorios.html — Relatórios e exportações
+
+## Palavras-chave
+
+Reforma Tributária, CBS, IBS, IS, LC 214/2025, simulação tributária, créditos tributários, memória de cálculo, impacto fiscal, Lucro Presumido, Lucro Real.
+
+## Contato
+
+contato@reforma360.com.br

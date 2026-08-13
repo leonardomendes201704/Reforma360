@@ -18,7 +18,11 @@ Abra [http://127.0.0.1:8765/pages/dashboard.html](http://127.0.0.1:8765/pages/da
 4. Build Command: deixe vazio.
 5. Output Directory: deixe vazio (arquivos estáticos na raiz).
 
-A rota `/` redireciona para `/pages/dashboard.html` via `vercel.json` e `index.html`.
+A rota `/` serve a landing otimizada para SEO. O app principal começa em `/pages/dashboard.html`.
+
+## SEO
+
+Metadados, sitemap, structured data e landing estão configurados. Após definir o domínio na Vercel, atualize `seo/site-config.js` e rode `node scripts/generate-seo-meta.mjs`. Guia completo: [seo/SEO-CHECKLIST.md](seo/SEO-CHECKLIST.md).
 
 ## Estrutura
 

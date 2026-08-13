@@ -167,10 +167,19 @@ body {
 
   .page-layout__nav {
     position: fixed;
-    z-index: 30;
-    inset: 0 auto auto 0;
-    width: auto;
-    height: auto;
+    z-index: 40;
+    width: 0;
+    height: 0;
+    overflow: visible;
+    padding: 0;
+    margin: 0;
+    border: none;
+  }
+
+  .page-layout__body {
+    grid-column: 1;
+    width: 100%;
+    padding: 0.5rem;
   }
 
   .page-main,

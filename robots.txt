@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://reforma360.vercel.app/sitemap.xml
+
+# Atualize o domínio acima após publicar na Vercel (seo/site-config.js).

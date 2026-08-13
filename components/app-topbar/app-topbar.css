@@ -15,6 +15,7 @@
 }
 
 .app-topbar__company,
+.app-topbar__menu,
 .app-topbar__notifications,
 .app-topbar__user {
   display: inline-flex;
@@ -24,6 +25,36 @@
   font-family: inherit;
   cursor: pointer;
   transition: background-color 0.15s ease;
+}
+
+.app-topbar__start {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.app-topbar__menu {
+  display: none;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border-radius: 10px;
+  color: #475569;
+  font-size: 1.125rem;
+}
+
+.app-topbar__menu:hover {
+  background: #f8fafc;
+}
+
+.app-topbar__menu:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
 }
 
 .app-topbar__company {
@@ -173,6 +204,12 @@
   flex-shrink: 0;
   color: #94a3b8;
   font-size: 0.6875rem;
+}
+
+@media (max-width: 1100px) {
+  .app-topbar__menu {
+    display: inline-flex;
+  }
 }
 
 @media (max-width: 768px) {

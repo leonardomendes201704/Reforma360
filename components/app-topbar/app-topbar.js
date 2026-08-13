@@ -42,10 +42,12 @@ class AppTopbar {
       typeof options.onNotificationsClick === 'function' ? options.onNotificationsClick : null;
     this.onUserClick = typeof options.onUserClick === 'function' ? options.onUserClick : null;
     this.onCompanyClick = typeof options.onCompanyClick === 'function' ? options.onCompanyClick : null;
+    this.onMenuClick = typeof options.onMenuClick === 'function' ? options.onMenuClick : null;
 
     this._handleNotificationsClick = this._handleNotificationsClick.bind(this);
     this._handleUserClick = this._handleUserClick.bind(this);
     this._handleCompanyClick = this._handleCompanyClick.bind(this);
+    this._handleMenuClick = this._handleMenuClick.bind(this);
 
     this.render();
   }
@@ -73,6 +75,9 @@ class AppTopbar {
     }
     if (options.onCompanyClick !== undefined) {
       this.onCompanyClick = typeof options.onCompanyClick === 'function' ? options.onCompanyClick : null;
+    }
+    if (options.onMenuClick !== undefined) {
+      this.onMenuClick = typeof options.onMenuClick === 'function' ? options.onMenuClick : null;
     }
     this.render();
   }
@@ -112,6 +117,10 @@ class AppTopbar {
     this.onCompanyClick?.();
   }
 
+  _handleMenuClick() {
+    this.onMenuClick?.();
+  }
+
   render() {
     const notificationLabel =
       Number(this.notifications.count ?? 0) > 0
@@ -120,7 +129,11 @@ class AppTopbar {
 
     this.container.innerHTML = `
       <header class="app-topbar" aria-label="Barra superior">
-        <button type="button" class="app-topbar__company" data-action="company">
+        <div class="app-topbar__start">
+          <button type="button" class="app-topbar__menu" data-action="menu" aria-label="Abrir menu">
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="app-topbar__company" data-action="company">
           <span class="app-topbar__company-icon" aria-hidden="true">
             <i class="fa-regular fa-building"></i>
           </span>
@@ -129,6 +142,7 @@ class AppTopbar {
             <span class="app-topbar__company-name">${this._escapeHtml(this.company.name)}</span>
           </span>
         </button>
+        </div>
 
         <div class="app-topbar__actions">
           <button
@@ -153,6 +167,7 @@ class AppTopbar {
       </header>
     `;
 
+    this.container.querySelector('[data-action="menu"]')?.addEventListener('click', this._handleMenuClick);
     this.container.querySelector('[data-action="company"]')?.addEventListener('click', this._handleCompanyClick);
     this.container
       .querySelector('[data-action="notifications"]')

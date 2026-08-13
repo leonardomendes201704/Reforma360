@@ -34,7 +34,7 @@ function createAppSidebar(activeItemId) {
 
 
 
-  return new AppSidebar({
+  const instance = new AppSidebar({
 
     container: document.getElementById('app-sidebar-root'),
 
@@ -43,6 +43,10 @@ function createAppSidebar(activeItemId) {
     activeItemId,
 
   });
+
+  window.__appSidebar = instance;
+
+  return instance;
 
 }
 
@@ -58,6 +62,8 @@ function createAppTopbar(options = {}) {
 
   }
 
+  const userOnMenuClick = options.onMenuClick;
+
 
 
   return new AppTopbar({
@@ -65,6 +71,18 @@ function createAppTopbar(options = {}) {
     container,
 
     ...options,
+
+    onMenuClick: () => {
+
+      window.__appSidebar?.toggleMobile();
+
+      if (typeof userOnMenuClick === 'function') {
+
+        userOnMenuClick();
+
+      }
+
+    },
 
   });
 

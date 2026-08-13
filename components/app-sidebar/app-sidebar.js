@@ -73,11 +73,87 @@ class AppSidebar {
     this.onCollapseChange = typeof options.onCollapseChange === 'function' ? options.onCollapseChange : null;
     this.onHelpClick = typeof options.onHelpClick === 'function' ? options.onHelpClick : null;
 
+    this.mobileOpen = false;
+    this._mobileQuery = window.matchMedia('(max-width: 1100px)');
+
     this._handleNavigate = this._handleNavigate.bind(this);
     this._handleToggle = this._handleToggle.bind(this);
     this._handleHelpClick = this._handleHelpClick.bind(this);
+    this._handleBackdropClick = this._handleBackdropClick.bind(this);
+    this._handleMobileQueryChange = this._handleMobileQueryChange.bind(this);
+    this._handleEscapeKey = this._handleEscapeKey.bind(this);
 
+    this._bindMobileListeners();
     this.render();
+  }
+
+  static MOBILE_MAX_WIDTH = 1100;
+
+  _bindMobileListeners() {
+    if (this._mobileListenersBound) return;
+    this._mobileListenersBound = true;
+
+    this._mobileQuery.addEventListener('change', this._handleMobileQueryChange);
+    document.addEventListener('keydown', this._handleEscapeKey);
+    window.addEventListener('app-sidebar:toggle-mobile', () => this.toggleMobile());
+  }
+
+  _isMobile() {
+    return this._mobileQuery.matches;
+  }
+
+  openMobile() {
+    if (!this._isMobile()) return;
+    this.mobileOpen = true;
+    this._syncMobileState();
+  }
+
+  closeMobile() {
+    if (!this.mobileOpen) return;
+    this.mobileOpen = false;
+    this._syncMobileState();
+  }
+
+  toggleMobile() {
+    if (!this._isMobile()) return;
+    if (this.mobileOpen) {
+      this.closeMobile();
+    } else {
+      this.openMobile();
+    }
+  }
+
+  _syncMobileState() {
+    const sidebar = this.container?.querySelector('.app-sidebar');
+    const backdrop = this.container?.querySelector('.app-sidebar-backdrop');
+    const toggle = this.container?.querySelector('.app-sidebar__toggle');
+
+    sidebar?.classList.toggle('app-sidebar--mobile-open', this.mobileOpen);
+    backdrop?.classList.toggle('app-sidebar-backdrop--visible', this.mobileOpen);
+    document.body.classList.toggle('app-sidebar-mobile-open', this.mobileOpen);
+
+    if (toggle && this._isMobile()) {
+      const label = this.mobileOpen ? 'Fechar menu' : 'Abrir menu';
+      toggle.setAttribute('aria-label', label);
+      toggle.setAttribute('aria-expanded', String(this.mobileOpen));
+    }
+  }
+
+  _handleBackdropClick() {
+    this.closeMobile();
+  }
+
+  _handleMobileQueryChange() {
+    if (!this._isMobile()) {
+      this.closeMobile();
+    }
+    this._syncMobileState();
+  }
+
+  _handleEscapeKey(event) {
+    if (event.key === 'Escape' && this.mobileOpen) {
+      this.closeMobile();
+    }
   }
 
   update(options = {}) {
@@ -183,6 +259,10 @@ class AppSidebar {
     const item = this.items.find((entry) => entry.id === itemId);
     this.onNavigate?.(itemId);
 
+    if (this._isMobile()) {
+      this.closeMobile();
+    }
+
     if (item?.href) {
       return;
     }
@@ -193,6 +273,10 @@ class AppSidebar {
   }
 
   _handleToggle() {
+    if (this._isMobile()) {
+      this.closeMobile();
+      return;
+    }
     this.toggleCollapsed();
   }
 
@@ -202,10 +286,27 @@ class AppSidebar {
 
   render() {
     const collapsedClass = this.collapsed ? ' app-sidebar--collapsed' : '';
-    const toggleLabel = this.collapsed ? 'Expandir menu' : 'Recolher menu';
-    const toggleIcon = this.collapsed ? 'fa-solid fa-angles-right' : 'fa-solid fa-angles-left';
+    const isMobile = this._isMobile();
+    const toggleLabel = isMobile
+      ? this.mobileOpen
+        ? 'Fechar menu'
+        : 'Abrir menu'
+      : this.collapsed
+        ? 'Expandir menu'
+        : 'Recolher menu';
+    const toggleIcon = isMobile
+      ? 'fa-solid fa-xmark'
+      : this.collapsed
+        ? 'fa-solid fa-angles-right'
+        : 'fa-solid fa-angles-left';
 
     this.container.innerHTML = `
+      <button
+        type="button"
+        class="app-sidebar-backdrop"
+        aria-label="Fechar menu"
+        tabindex="-1"
+      ></button>
       <aside class="app-sidebar${collapsedClass}" aria-label="Menu principal">
         <div class="app-sidebar__header">
           <button type="button" class="app-sidebar__logo" aria-label="Reforma360">
@@ -219,7 +320,7 @@ class AppSidebar {
             type="button"
             class="app-sidebar__toggle"
             aria-label="${this._escapeHtml(toggleLabel)}"
-            aria-expanded="${!this.collapsed}"
+            aria-expanded="${isMobile ? this.mobileOpen : !this.collapsed}"
           >
             <i class="${toggleIcon}" aria-hidden="true"></i>
           </button>
@@ -246,10 +347,13 @@ class AppSidebar {
     this._applyColors(sidebar);
 
     this.container.querySelector('.app-sidebar__toggle')?.addEventListener('click', this._handleToggle);
+    this.container.querySelector('.app-sidebar-backdrop')?.addEventListener('click', this._handleBackdropClick);
     this.container.querySelector('.app-sidebar__help-btn')?.addEventListener('click', this._handleHelpClick);
     this.container.querySelectorAll('.app-sidebar__link').forEach((link) => {
       link.addEventListener('click', this._handleNavigate);
     });
+
+    this._syncMobileState();
   }
 }
 
